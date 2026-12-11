@@ -8,12 +8,12 @@
 
 ## موضوع‌ها
 
-- [نگارش و ترجمه](categories/writing-and-translation/README.md)
-- [سند و مارک‌داون](categories/documents-and-markdown/README.md)
-- [رابط راست‌به‌چپ و تایپوگرافی](categories/rtl-and-typography/README.md)
-- [بومی‌سازی](categories/localization/README.md)
-- [گفتار، زیرنویس و ویدئو](categories/speech-and-media/README.md)
-- [سرویس‌های ایرانی](categories/iranian-services/README.md)
+- [نگارش و ترجمه](README.md#writing-and-translation)
+- [سند و مارک‌داون](README.md#documents-and-markdown)
+- [رابط راست‌به‌چپ و تایپوگرافی](README.md#rtl-interfaces-and-typography)
+- [بومی‌سازی](README.md#localization)
+- [گفتار، زیرنویس و ویدئو](README.md#speech-subtitles-and-media)
+- [سرویس‌های ایرانی](README.md#iranian-services)
 
 برای پیشنهاد مهارت یا اصلاح پیوندی قدیمی، [راهنمای مشارکت](CONTRIBUTING.md) را ببینید.
 
