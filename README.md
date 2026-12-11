@@ -31,12 +31,12 @@ These are the most-starred upstream repositories represented in the directory, o
 
 | Upstream repository | What you'll find | GitHub repository stars |
 | --- | --- | --- |
-| [Persian Writing](https://github.com/ali2000hos/persian-writing) | Persian writing, editing, and typesetting | [![GitHub repository stars for Persian Writing](https://img.shields.io/github/stars/ali2000hos/persian-writing?style=flat&label=stars)](https://github.com/ali2000hos/persian-writing/stargazers) |
-| [Iran MCP](https://github.com/sepehr071/iran-mcp) | Skills and MCP servers for Iranian services including Quera | [![GitHub repository stars for Iran MCP](https://img.shields.io/github/stars/sepehr071/iran-mcp?style=flat&label=stars)](https://github.com/sepehr071/iran-mcp/stargazers) |
-| [VibeFarsiUI](https://github.com/TronIsHere/vibefarsiui) | Persian UI, calendars, and form validation | [![GitHub repository stars for VibeFarsiUI](https://img.shields.io/github/stars/TronIsHere/vibefarsiui?style=flat&label=stars)](https://github.com/TronIsHere/vibefarsiui/stargazers) |
-| [FarsiUI](https://github.com/MiladJoodi/FarsiUI) | Typography, RTL charts, and Iranian maps and payments | [![GitHub repository stars for FarsiUI](https://img.shields.io/github/stars/MiladJoodi/FarsiUI?style=flat&label=stars)](https://github.com/MiladJoodi/FarsiUI/stargazers) |
-| [Persian Motion Director](https://github.com/atmirrr/persian-motion-director) | Motion graphics with Persian typography | [![GitHub repository stars for Persian Motion Director](https://img.shields.io/github/stars/atmirrr/persian-motion-director?style=flat&label=stars)](https://github.com/atmirrr/persian-motion-director/stargazers) |
-| [ArvanCloud Agent Skill](https://github.com/erfnzdeh/arvancloud-agent-skill) | Integration with ArvanCloud infrastructure APIs | [![GitHub repository stars for ArvanCloud Agent Skill](https://img.shields.io/github/stars/erfnzdeh/arvancloud-agent-skill?style=flat&label=stars)](https://github.com/erfnzdeh/arvancloud-agent-skill/stargazers) |
+| [Persian Writing](https://github.com/ali2000hos/persian-writing) | Persian writing, editing, and typesetting | ![GitHub repository stars for Persian Writing](https://img.shields.io/github/stars/ali2000hos/persian-writing?style=flat&label=stars) |
+| [Iran MCP](https://github.com/sepehr071/iran-mcp) | Skills and MCP servers for Iranian services including Quera | ![GitHub repository stars for Iran MCP](https://img.shields.io/github/stars/sepehr071/iran-mcp?style=flat&label=stars) |
+| [VibeFarsiUI](https://github.com/TronIsHere/vibefarsiui) | Persian UI, calendars, and form validation | ![GitHub repository stars for VibeFarsiUI](https://img.shields.io/github/stars/TronIsHere/vibefarsiui?style=flat&label=stars) |
+| [FarsiUI](https://github.com/MiladJoodi/FarsiUI) | Typography, RTL charts, and Iranian maps and payments | ![GitHub repository stars for FarsiUI](https://img.shields.io/github/stars/MiladJoodi/FarsiUI?style=flat&label=stars) |
+| [Persian Motion Director](https://github.com/atmirrr/persian-motion-director) | Motion graphics with Persian typography | ![GitHub repository stars for Persian Motion Director](https://img.shields.io/github/stars/atmirrr/persian-motion-director?style=flat&label=stars) |
+| [ArvanCloud Agent Skill](https://github.com/erfnzdeh/arvancloud-agent-skill) | Integration with ArvanCloud infrastructure APIs | ![GitHub repository stars for ArvanCloud Agent Skill](https://img.shields.io/github/stars/erfnzdeh/arvancloud-agent-skill?style=flat&label=stars) |
 
 ## Further discovery
 
