@@ -1,0 +1,37 @@
+name: Check links
+
+on:
+  pull_request:
+    paths:
+      - "README*.md"
+      - "CONTRIBUTING.md"
+      - "LICENSE"
+      - "categories/**"
+      - ".github/workflows/check-links.yml"
+  schedule:
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the catalog
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check catalog links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --include-fragments
+            ${{ github.event_name == 'pull_request' && '--offline' || '--exclude-all-private --max-concurrency 4 --max-retries 2' }}
+            'README*.md'
+            'categories/*/README.md'
+            'CONTRIBUTING.md'
+          jobSummary: true
