@@ -1,6 +1,6 @@
 # Contributing
 
-Open a pull request to add a skill or update an entry. Report a stale link or suggest a resource in [GitHub Issues](https://github.com/nimaebra/awesome-persian-skills/issues).
+Open a pull request when you have a row to add or edit. Choose **Suggest a skill** to share a lead or **Report a stale entry** to flag a broken link or an outdated description. Submissions are welcome in Persian or English. [GitHub issue chooser](https://github.com/nimaebra/awesome-persian-skills/issues/new/choose)
 
 ## Add a skill
 
@@ -15,8 +15,10 @@ Open a pull request to add a skill or update an entry. Report a stale link or su
 
 Original catalog text is available under [CC0 1.0](LICENSE).
 
+Run `python3 scripts/check_catalog.py` before opening a pull request. The check verifies the table rows, publisher links, alphabetical order, and displayed total.
+
 ## Maintain the catalog
 
 Review the [Check links workflow](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml) each month. Open reported failures to confirm the issue, then update moved links or remove entries whose source is no longer public. Retry temporary failures before changing an entry.
 
-Review open submissions and search GitHub and skills.sh for new Persian or Farsi skills. Verify the publisher's file for each candidate and refresh the six featured repositories using current GitHub star counts.
+During the same review, go through open submissions and search GitHub and skills.sh for Persian, Farsi, Dari, and Tajik skills. Try locale codes such as `fa-IR` and `fa-AF` in GitHub code search scoped to `SKILL.md` files. Verify the publisher's file for each candidate and refresh the six featured repositories using current GitHub star counts.

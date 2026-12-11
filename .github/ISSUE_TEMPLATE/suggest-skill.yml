@@ -1,0 +1,28 @@
+name: Suggest a skill
+description: Share a skill with a concrete use for Persian, Dari, Tajik, or an Iranian service.
+title: "[Skill] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Suggestions are welcome in Persian or English.
+  - type: input
+    id: source
+    attributes:
+      label: Publisher's SKILL.md link
+      description: Link directly to the file in the publisher's public repository.
+      placeholder: https://github.com/owner/repository/blob/main/skills/skill-name/SKILL.md
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What does the skill help someone do?
+      description: Describe a specific use for Persian, Dari, Tajik, or an Iranian service.
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirements or locale
+      description: Mention an agent, tool, account, or locale if it matters.

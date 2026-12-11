@@ -1,0 +1,27 @@
+name: Report a stale entry
+description: Flag a broken source link or a catalog description that needs an update.
+title: "[Catalog] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: Reports are welcome in Persian or English.
+  - type: input
+    id: entry
+    attributes:
+      label: Affected skill
+      description: Give the name or link shown in the catalog.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: Explain what happened when you opened the source or what needs correcting.
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Replacement URL
+      description: If you found the new publisher link, add it here.

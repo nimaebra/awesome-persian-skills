@@ -7,6 +7,7 @@ on:
       - "CONTRIBUTING.md"
       - "LICENSE"
       - "categories/**"
+      - "scripts/check_catalog.py"
       - ".github/workflows/check-links.yml"
   schedule:
     - cron: "17 6 1 * *"
@@ -24,6 +25,9 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check catalog structure
+        run: python3 scripts/check_catalog.py
 
       - name: Check catalog links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
