@@ -7,10 +7,10 @@ A curated directory of AI agent skills for writing in Persian, building right-to
 ## Contents
 
 - [Writing and translation](categories/writing-and-translation/README.md) - Draft and edit Persian prose, translate technical material, and write for Dari and Tajik readers.
-- [Documents and Markdown](categories/documents-and-markdown/README.md) - Format Persian Markdown, Word reports, résumés, and PowerPoint decks.
-- [RTL interfaces and typography](categories/rtl-and-typography/README.md) - Build right-to-left layouts and make Persian text and charts readable.
-- [Localization](categories/localization/README.md) - Handle Solar Hijri dates, localize interface strings, and validate Iranian form fields.
-- [Speech, subtitles, and media](categories/speech-and-media/README.md) - Prepare narration, polish transcripts, edit subtitles, and design Persian motion graphics.
+- [Documents and Markdown](categories/documents-and-markdown/README.md) - Create Persian documents, spreadsheets, and slides or recover text from scans.
+- [RTL interfaces and typography](categories/rtl-and-typography/README.md) - Build right-to-left web and mobile interfaces, set Persian typography, and format charts.
+- [Localization](categories/localization/README.md) - Localize apps and games, check Solar Hijri dates, and validate Iranian form fields.
+- [Speech, subtitles, and media](categories/speech-and-media/README.md) - Transcribe Persian speech, prepare narration, and create subtitles and motion graphics.
 - [Iranian services](categories/iranian-services/README.md) - Work with Iranian maps, payments, cloud infrastructure, and developer services.
 
 ## Quick start
@@ -32,11 +32,11 @@ These are the most-starred upstream repositories represented in the directory, o
 | Upstream repository | What you'll find | GitHub repository stars |
 | --- | --- | --- |
 | [Persian Writing](https://github.com/ali2000hos/persian-writing) | Persian writing, editing, and typesetting | ![GitHub repository stars for Persian Writing](https://img.shields.io/github/stars/ali2000hos/persian-writing?style=flat&label=stars) |
-| [Iran MCP](https://github.com/sepehr071/iran-mcp) | Skills and MCP servers for Iranian services including Quera | ![GitHub repository stars for Iran MCP](https://img.shields.io/github/stars/sepehr071/iran-mcp?style=flat&label=stars) |
+| [Mindrally Skills](https://github.com/Mindrally/skills) | Right-to-left layout and mixed-direction text in web interfaces | ![GitHub repository stars for Mindrally Skills](https://img.shields.io/github/stars/Mindrally/skills?style=flat&label=stars) |
+| [Iran MCP](https://github.com/sepehr071/iran-mcp) | Skills and MCP servers for Iranian services | ![GitHub repository stars for Iran MCP](https://img.shields.io/github/stars/sepehr071/iran-mcp?style=flat&label=stars) |
 | [VibeFarsiUI](https://github.com/TronIsHere/vibefarsiui) | Persian UI, calendars, and form validation | ![GitHub repository stars for VibeFarsiUI](https://img.shields.io/github/stars/TronIsHere/vibefarsiui?style=flat&label=stars) |
+| [PersianTools](https://github.com/majiidd/persiantools) | Solar Hijri and Gregorian date conversion in Python | ![GitHub repository stars for PersianTools](https://img.shields.io/github/stars/majiidd/persiantools?style=flat&label=stars) |
 | [FarsiUI](https://github.com/MiladJoodi/FarsiUI) | Typography, RTL charts, and Iranian maps and payments | ![GitHub repository stars for FarsiUI](https://img.shields.io/github/stars/MiladJoodi/FarsiUI?style=flat&label=stars) |
-| [Persian Motion Director](https://github.com/atmirrr/persian-motion-director) | Motion graphics with Persian typography | ![GitHub repository stars for Persian Motion Director](https://img.shields.io/github/stars/atmirrr/persian-motion-director?style=flat&label=stars) |
-| [ArvanCloud Agent Skill](https://github.com/erfnzdeh/arvancloud-agent-skill) | Integration with ArvanCloud infrastructure APIs | ![GitHub repository stars for ArvanCloud Agent Skill](https://img.shields.io/github/stars/erfnzdeh/arvancloud-agent-skill?style=flat&label=stars) |
 
 ## Further discovery
 
