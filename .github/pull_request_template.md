@@ -1,15 +1,17 @@
-## Summary
+## Change and use case
 
-<!-- Briefly describe what changed and why. -->
+<!-- What task does this help with in Persian, Dari, Tajik or an Iranian service? Link the original public SKILL.md and mention how you verified it. -->
 
 ## Related issue
 
-<!-- Optional. Link an issue when there is one. -->
+<!-- Optional. -->
 
 ## Catalog checklist
 
-<!-- Complete these checks when changing skill entries. -->
+<!-- Complete the applicable checks for catalog changes. -->
 
-- [ ] I verified the publisher's `SKILL.md` and the described use case.
-- [ ] I checked for duplicates and placed the entry in alphabetical order.
-- [ ] I updated the skill total if I added or removed entries.
+- [ ] I checked the original publisher, author credit, published name and public skill instructions.
+- [ ] I checked for copies and placed each distinct skill alphabetically in one category.
+- [ ] I identified relevant dependencies, project limits, experimental status or proprietary terms and verified any version against the skill file.
+- [ ] I updated affected category counts, badges and navigation, including the Persian guide where needed.
+- [ ] I ran `python3 scripts/check_catalog.py` and previewed the changed Markdown.

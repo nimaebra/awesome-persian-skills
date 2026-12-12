@@ -25,3 +25,13 @@ body:
     attributes:
       label: Replacement URL
       description: If you found the new publisher link, add it here.
+  - type: input
+    id: category
+    attributes:
+      label: Category or publisher
+      description: Identify the row if several skills share a name.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Upstream evidence
+      description: Link the public SKILL.md or original source for changes in attribution, version, requirements, project scope, maturity or licensing. Omit credentials.

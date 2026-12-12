@@ -26,3 +26,13 @@ body:
     attributes:
       label: Requirements or locale
       description: Mention an agent, tool, account, or locale if it matters.
+  - type: input
+    id: category
+    attributes:
+      label: Suggested category
+      description: Choose the main task from Browse by category. If a similar entry exists, explain the difference above.
+  - type: textarea
+    id: attribution
+    attributes:
+      label: Author, version and limitations
+      description: Include any separate author credit and published skill version. Flag adaptations, project requirements, draft or experimental status and proprietary terms. Omit credentials.
