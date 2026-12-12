@@ -2,6 +2,8 @@
 
 # راهنمای مهارت‌های فارسی
 
+**[جست‌وجو در کتابخانهٔ مهارت‌های فارسی](https://nimaebra.github.io/awesome-persian-skills/)** · [نسخهٔ انگلیسی](https://nimaebra.github.io/awesome-persian-skills/en/)
+
 مهارت مجموعه‌ای از دستورها و فایل‌هاست که به عامل هوش مصنوعی کمک می‌کند کار مشخصی انجام دهد. برای شروع، موضوعی را انتخاب کنید تا جدول مهارت‌های آن را در [فهرست اصلی به انگلیسی](README.md#browse-by-category) ببینید.
 
 **[پیشنهاد مهارت](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=suggest-skill.yml)** · [گزارش اشکال](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=report-stale-entry.yml) · [راهنمای مشارکت](CONTRIBUTING.md)

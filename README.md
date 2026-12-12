@@ -8,7 +8,9 @@
 
 Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL design, documents, media and Iranian services.
 
-**[فارسی](README.fa.md)** · [Browse skills](#browse-by-category) · [Quick start](#quick-start) · [Suggest a skill](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=suggest-skill.yml) · [Contribute](#contributing)
+**[Browse the web app](https://nimaebra.github.io/awesome-persian-skills/en/)** · **[وب‌سایت فارسی](https://nimaebra.github.io/awesome-persian-skills/)**
+
+[راهنمای فارسی](README.fa.md) · [Browse by category](#browse-by-category) · [Quick start](#quick-start) · [Suggest a skill](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=suggest-skill.yml) · [Contribute](#contributing)
 
 ## Start here
 
