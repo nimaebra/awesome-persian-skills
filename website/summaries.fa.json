@@ -1,0 +1,706 @@
+{
+  "googool2/fawiki-editor/fawiki-editor": {
+    "hash": "7f86eb41a0bd3da7",
+    "text": "مقاله‌های ویکی‌پدیای فارسی را ویرایش می‌کند و ارجاع‌ها و نشانه‌گذاری ویکی را دست‌نخورده نگه می‌دارد."
+  },
+  "RezaEsmailGol/lahne-man/lahne-man": {
+    "hash": "bedfcdb1b88bc27c",
+    "text": "متن فارسی یا انگلیسی را روان‌تر می‌کند و لحن نویسنده را نگه می‌دارد."
+  },
+  "sajadjanat/iran-market-skills/persian-brand-copy": {
+    "hash": "8801fef5682c47b1",
+    "text": "متناسب با مخاطب و محل انتشار، برای کارزار تبلیغاتی، صفحهٔ فرود و معرفی محصول متن فارسی می‌نویسد."
+  },
+  "TronIsHere/vibefarsiui/persian-conversational": {
+    "hash": "c91e1646a61676c8",
+    "text": "برای گفت‌وگو، پاسخ پشتیبانی، کپشن و آشنایی کاربران با محصول، متن فارسی محاوره‌ای می‌نویسد."
+  },
+  "alirezach/Persian-Journalism-skills-for-AI/persian-editing": {
+    "hash": "757da0b6984d9970",
+    "text": "جمله‌بندی و نشانه‌گذاری فارسی را با حفظ نقل‌قول‌ها، اصطلاحات و لحن متن ویرایش می‌کند. این مهارت آزمایشی است."
+  },
+  "TronIsHere/vibefarsiui/persian-formal": {
+    "hash": "b0a6b629aa0dc0ff",
+    "text": "ایمیل کاری، نامهٔ اداری، پیشنهاد همکاری و صورت‌حساب را به فارسی رسمی می‌نویسد."
+  },
+  "nimaansari/persian-language/persian-language": {
+    "hash": "244dd77a6c325267",
+    "text": "راهنمای ترجمه، املا و انتخاب لحن فارسی را به فرایند کار در OpenClaw اضافه می‌کند."
+  },
+  "dashatan/persian-meaning-clarity/persian-meaning-clarity": {
+    "hash": "2f44d1698cf3a535",
+    "text": "پاسخ‌های پشتیبانی و توضیحات فنی را با اصطلاحات آشنا بازنویسی می‌کند و ابهام در ارجاع ضمیرها را برطرف می‌کند."
+  },
+  "a-ahandani/persianskills/persian-orthography": {
+    "hash": "5d40daed9bf38c0a",
+    "text": "املا و فاصله‌گذاری واژه‌ها را با دستور خط فرهنگستان زبان و ادب فارسی می‌سنجد."
+  },
+  "astronuttt/persian-writing-skills/persian-product-copywriter": {
+    "hash": "a54b1a64bfc38fa4",
+    "text": "با کمک مهارت‌های همراه برای استخراج اطلاعات و ویرایش، متن صفحهٔ محصول و فراداده‌های سئو را به فارسی می‌نویسد."
+  },
+  "milad-sol/persian-prompt-compiler-skill/persian-prompt-compiler": {
+    "hash": "8f99cf57783f631e",
+    "text": "درخواست فارسی را به دستوری دقیق و انگلیسی برای عامل هوش مصنوعی تبدیل می‌کند و برای بازبینی، آن را به فارسی برمی‌گرداند."
+  },
+  "alaeys-cell/persian-research-writing/persian-research-writing": {
+    "hash": "38c2358da2adeca4",
+    "text": "برای نگارش پایان‌نامه و مقالهٔ علمی فارسی، مراحل پژوهش را مشخص می‌کند، منابع را سامان می‌دهد و فرم‌های راست‌به‌چپ ورد را آماده می‌کند."
+  },
+  "onlymaj/simplified-technical-persian/persian-technical-writing": {
+    "hash": "6e5beed174981cf0",
+    "text": "با واژگان و ساختارهای مشخص، مستندات فنی و پیام‌های خطای فارسی را بازنویسی می‌کند تا ابهام کمتری داشته باشند."
+  },
+  "TronIsHere/vibefarsiui/persian-ui-copy": {
+    "hash": "2537178002fe9e8d",
+    "text": "برای برچسب‌ها، خطاهای فرم، درخواست‌ها و صفحه‌های بدون محتوا در رابط کاربری متن فارسی می‌نویسد."
+  },
+  "ali2000hos/persian-writing/persian-writing": {
+    "hash": "c4a012d27733e835",
+    "text": "متن فارسی را متناسب با مخاطب می‌نویسد و بازبینی می‌کند و املا، نیم‌فاصله و نشانه‌گذاری را بررسی می‌کند."
+  },
+  "pooooooriya/salsi/salsi": {
+    "hash": "4f37a76e311a5ffb",
+    "text": "با فرهنگ پاسبان برای وام‌واژه‌ها برابر فارسی پیشنهاد می‌دهد و نام‌ها و اصطلاحات فنی ضروری را حفظ می‌کند."
+  },
+  "ehsanghaffar/skills/telegram-persian-enforcer": {
+    "hash": "37f7a19aca716480",
+    "text": "پاسخ و گزارش فارسی برای تلگرام می‌نویسد و با ابزار پایتون همراه مهارت، خطاهای متن را پیدا می‌کند."
+  },
+  "mhyrzt/virastar/virastar": {
+    "hash": "c9282c0325301cb0",
+    "text": "متون دانشگاهی فارسی را ویرایش می‌کند و اصطلاحات علمی و حروف‌چینی با لاتک یا زی‌پرشین را بررسی می‌کند."
+  },
+  "a-ahandani/persianskills/dari-writing": {
+    "hash": "84a77fb089e9d75e",
+    "text": "واژگان و قالب متن را برای خوانندگان فارسی دری در افغانستان تنظیم می‌کند. این نسخهٔ اولیه هنوز به بازبینی گویشوران بومی نیاز دارد."
+  },
+  "karamimoheb/farsi-it-translator/farsi-it-translator": {
+    "hash": "bef86b460e6fba5c",
+    "text": "فایل‌های انگلیسی Markdown و MDX را با حفظ پیوندها، کد و فراداده‌های ابتدای فایل به فارسی ترجمه می‌کند."
+  },
+  "alirezach/Persian-Journalism-skills-for-AI/humanities-translation": {
+    "hash": "64bc494ca74a9344",
+    "text": "متون فلسفه و علوم اجتماعی را به فارسی ترجمه می‌کند و اصطلاحات و ارجاع‌ها را با متن اصلی می‌سنجد. این مهارت آزمایشی است."
+  },
+  "Mojtaba-Alehosseini/persian-skill/persian": {
+    "hash": "40a0ed67fc27bfcd",
+    "text": "از انگلیسی به فارسی و از فارسی به انگلیسی ترجمه می‌کند و نشانه‌گذاری، فاصله‌ها و جهت متن را بررسی می‌کند."
+  },
+  "a-ahandani/persianskills/persian-book-translation": {
+    "hash": "16d01abc91c50fd1",
+    "text": "کتاب را فصل‌به‌فصل با واژه‌نامه‌ای مشترک ترجمه می‌کند و نسخهٔ فارسی راست‌به‌چپ در قالب EPUB می‌سازد."
+  },
+  "a-ahandani/persianskills/persian-finglish": {
+    "hash": "666af8741c250095",
+    "text": "فینگلیش و پیام‌های ترکیبی فارسی و انگلیسی را می‌خواند و به خط دلخواه کاربر پاسخ می‌دهد. برگرفته از مهارت xratu است."
+  },
+  "a-ahandani/persianskills/persian-translation-review": {
+    "hash": "8bb4679aeea55379",
+    "text": "ترجمهٔ فارسی، دری یا تاجیکی را با متن اصلی مقایسه می‌کند تا جاافتادگی‌ها و تغییر معنا را پیدا کند."
+  },
+  "KiaroSama/Revayat-Novel-Skill/revayat-novel": {
+    "hash": "922a0451214a2207",
+    "text": "با ابزار خط فرمان revayat-novel کتاب و رمان اینترنتی را با حفظ تصویرها و پانوشت‌ها به فارسی ترجمه می‌کند و در ورد تحویل می‌دهد."
+  },
+  "KiaroSama/Revayat-Scientific-Skill/revayat-scientific": {
+    "hash": "c3deacc0fbbf6780",
+    "text": "با ابزار خط فرمان Revayat Scientific اسناد علمی را با حفظ معادله‌ها، ارجاع‌ها و شکل‌ها به فارسی ترجمه می‌کند."
+  },
+  "isArman/scientific-fa-translation-skill/scientific-fa-translation-skill": {
+    "hash": "53a2ef7109813d2c",
+    "text": "اسناد علمی و فنی را به فارسی آمادهٔ چاپ ترجمه می‌کند و ارجاع‌های متن اصلی و اصطلاحات فنی انگلیسی را نگه می‌دارد."
+  },
+  "a-ahandani/persianskills/tajik-writing": {
+    "hash": "853f6e9b3b218fb7",
+    "text": "به تاجیکی با خط سیریلیک و مطابق املا و واژگان محلی می‌نویسد. این نسخهٔ اولیه هنوز به بازبینی گویشوران بومی نیاز دارد."
+  },
+  "sepehr071/iran-mcp/fidibo": {
+    "hash": "ce542b8efa70d62f",
+    "text": "از طریق سرور غیررسمی و فقط‌خواندنی MCP فیدیبو، کتاب‌های الکترونیکی و صوتی فارسی را پیدا و قیمت‌ها را مقایسه می‌کند."
+  },
+  "sepehr071/iran-mcp/ganjoor": {
+    "hash": "507a8e1995ae1c9c",
+    "text": "با سرور فقط‌خواندنی MCP گنجور، شعر کلاسیک فارسی، وزن شعر و خوانش‌های آن را پیدا می‌کند."
+  },
+  "sepehr071/iran-mcp/iran-dictionary": {
+    "hash": "451f5c932b904745",
+    "text": "از طریق MCP معنی، مترادف و ترجمهٔ واژه‌ها را در آبادیس و واژه‌یاب جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/iranketab": {
+    "hash": "4fa39d1529b51f08",
+    "text": "از طریق سرور MCP ایران‌کتاب، کتاب پیدا می‌کند، ترجمه‌های فارسی را مقایسه می‌کند و چاپ‌های مختلف را بررسی می‌کند."
+  },
+  "Mokhytonium/persian-poetry-agent-skills/persian-classical-poet": {
+    "hash": "01cafd00bafc37f9",
+    "text": "شعر کلاسیک فارسی از جمله غزل و رباعی می‌سراید و با بررسی وزن و قافیه آن را ویرایش می‌کند."
+  },
+  "Mokhytonium/persian-poetry-agent-skills/persian-modern-poet": {
+    "hash": "6d4be7e1652a4b02",
+    "text": "شعر آزاد، سپید و نیمایی را با توجه به ویژگی‌های هر قالب می‌سراید و بازبینی می‌کند."
+  },
+  "AmirHossein-z/persian-shar-skills/persian-shar": {
+    "hash": "142a72ad71b70bf4",
+    "text": "شعر فارسی را بیت‌به‌بیت شرح می‌دهد و تصویرها، واژه‌های ناآشنا و برداشت‌های رایج را توضیح می‌دهد."
+  },
+  "sepehr071/iran-mcp/persian-wikipedia": {
+    "hash": "d53987bda143508e",
+    "text": "از طریق سرور فقط‌خواندنی MCP ویکی‌پدیای فارسی، مقاله‌ها، خلاصه‌ها و جعبه‌های اطلاعات را جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/taaghche": {
+    "hash": "9fde30cdf8a8ed63",
+    "text": "با سرور فقط‌خواندنی MCP طاقچه، کتاب‌های صوتی و الکترونیکی فارسی را پیدا می‌کند، قیمت‌ها را مقایسه می‌کند و نقدها را می‌خواند."
+  },
+  "sepehr071/iran-mcp/virgool": {
+    "hash": "7d0964dc445328cb",
+    "text": "با سرور فقط‌خواندنی MCP ویرگول، نوشته‌های فارسی را بر اساس موضوع، نویسنده یا نشریه پیدا می‌کند."
+  },
+  "muhmoosa/claude-arabic-docs/arabic-rtl-docs": {
+    "hash": "f9b59a9dd01eadcd",
+    "text": "سندهای ورد و PDF فارسی و دیگر زبان‌های راست‌به‌چپ را با قلم، ارقام و جهت متن مناسب می‌سازد یا اصلاح می‌کند."
+  },
+  "pasmod/bazkhan/bazkhan": {
+    "hash": "ec59ceb6012a2b9e",
+    "text": "با مدل‌های محلی Ollama متن کتاب اسکن‌شدهٔ فارسی را تشخیص می‌دهد و در نسخهٔ HTML کنار تصویر اصلی می‌گذارد."
+  },
+  "invisiblepc01-arch/multilingual-writing-skills/build-bilingual-docx": {
+    "hash": "48732655b65f206f",
+    "text": "سند دوزبانهٔ فارسی و انگلیسی در ورد می‌سازد یا اصلاح می‌کند و جهت متن را در عنوان‌ها، جدول‌ها و فهرست‌های شماره‌دار ثابت نگه می‌دارد."
+  },
+  "MehranQadirian/skills/document-conversion": {
+    "hash": "15a94b7d9eff4a42",
+    "text": "با Pandoc و موتور نمایش سازگار با متن راست‌به‌چپ، اسناد فارسی را بین قالب‌های ورد، مارک‌داون، HTML، EPUB و PDF تبدیل می‌کند."
+  },
+  "eledah/persian-office-skills/docx": {
+    "hash": "796fe5281bcd3f4e",
+    "text": "با کتابخانهٔ python-docx فایل ورد فارسی می‌سازد و ویرایش می‌کند و چیدمان و سبک‌های الگوی اصلی را نگه می‌دارد."
+  },
+  "mohsenghq/persian-skills/drawio": {
+    "hash": "7bbc0ff23ed0fe92",
+    "text": "نمودارهایی با برچسب فارسی و قلم وزیرمتن می‌سازد، آن‌ها را در draw.io نمایش می‌دهد و خروجی را طبق راهنمای همراه بررسی می‌کند."
+  },
+  "vahabnejati-sudo/excel-ai-skills/excel-professional-master": {
+    "hash": "b5ed5fd1caf36d6d",
+    "text": "داشبوردهای فارسی و دوزبانهٔ اکسل با تاریخ شمسی و میلادی می‌سازد یا ارزیابی می‌کند."
+  },
+  "Ebaharloo/HermesSkill-FarsiTechDocs/farsi-tech-docs": {
+    "hash": "763f68742ba8b6e2",
+    "text": "گزارش فنی، سند طراحی و فایل README فارسی را با اصطلاحات آشنای فارسی و انگلیسی ویرایش می‌کند."
+  },
+  "eledah/persian-office-skills/html": {
+    "hash": "9ea31d5cbb6f9de4",
+    "text": "ارائهٔ فارسی یا دوزبانه در قالب HTML می‌سازد که آفلاین اجرا می‌شود و اسلایدهای راست‌به‌چپ آن با صفحه‌کلید عوض می‌شوند."
+  },
+  "landco-llc/kumihan/kumihan-fa-documents": {
+    "hash": "3bda3af444ddf45c",
+    "text": "سند و اسلاید فارسی را با حفظ متن اصلی صفحه‌آرایی می‌کند و ظاهر خروجی را بررسی می‌کند."
+  },
+  "idwnis/per-ocr/per-ocr": {
+    "hash": "fc0adfa507241c63",
+    "text": "صفحات اسکن‌شدهٔ فارسی را با حفظ چیدمان، پانوشت‌ها و شکل‌ها به PDF قابل جست‌وجو تبدیل می‌کند."
+  },
+  "sadeghr64/persian-docx/persian-docx": {
+    "hash": "f26206cd231e89b0",
+    "text": "گزارش فنی فارسی را می‌نویسد یا بازبینی می‌کند و در قالب فایل ورد راست‌به‌چپ تحویل می‌دهد."
+  },
+  "parsarezaie/persian-docx-harness/persian-docx-harness": {
+    "hash": "83081a965c182f92",
+    "text": "در اسناد دوزبانهٔ ورد و PDF، تنظیمات راست‌به‌چپ Open XML، عبارت‌های فنی دوزبانه و حفظ تاریخ‌های شمسی را بررسی می‌کند."
+  },
+  "AmirrezaRahimi/persian-invoice-skill/persian-invoice": {
+    "hash": "c97c0be2744d766a",
+    "text": "فاکتور و پیش‌فاکتور فارسی با ریز مبالغ، تاریخ شمسی و مبلغ به حروف در قالب PDF می‌سازد."
+  },
+  "dokhtarchi/persian-markdown-formatter/persian-markdown-formatter": {
+    "hash": "6bbbf89fafca84d6",
+    "text": "خواندن و یافتن بخش‌های متن فارسی یا چندزبانهٔ مارک‌داون را بدون تغییر معنای متن آسان‌تر می‌کند."
+  },
+  "soroushyasini/skills/persian-meeting-minutes": {
+    "hash": "035a45f77d3c7dff",
+    "text": "از روی یادداشت‌های پراکنده، صورت‌جلسهٔ رسمی فارسی شامل تصمیم‌ها و کارهای پیگیری می‌نویسد."
+  },
+  "ehsanghaffar/skills/persian-resume": {
+    "hash": "610634899469c764",
+    "text": "رزومهٔ فارسی را با تأکید بر دستاوردها و چیدمان مناسب متن ترکیبی فارسی و انگلیسی آماده می‌کند."
+  },
+  "srmoosavi/persian-word-documents/persian-word-documents": {
+    "hash": "0a792ffe4c61c031",
+    "text": "با جاوااسکریپت سند ورد فارسی با جدول‌ها، فهرست‌ها و شکل‌های راست‌به‌چپ می‌سازد."
+  },
+  "eledah/persian-office-skills/pptx": {
+    "hash": "6ef6bed313485753",
+    "text": "با کتابخانهٔ python-pptx اسلایدهای پاورپوینت فارسی یا دوزبانه می‌سازد و ویرایش می‌کند."
+  },
+  "Far26had/claude-proposal-writer/proposal-writer": {
+    "hash": "2b58a90c62821802",
+    "text": "پیشنهاد اجرای پروژهٔ نرم‌افزاری یا مشاوره را با شرح کار، مراحل تحویل و قیمت به فارسی می‌نویسد و به صورت PDF راست‌به‌چپ آماده می‌کند."
+  },
+  "rendercv/rendercv-skill/rendercv": {
+    "hash": "c66055a722a482cf",
+    "text": "با ابزار خط فرمان RenderCV از فایل YAML رزومه‌ای با عنوان‌ها و تاریخ‌های فارسی می‌سازد."
+  },
+  "MohammadAminKoohi/rtl-docx/rtl-docx": {
+    "hash": "6a0c500925b1d174",
+    "text": "با پایتون نسخهٔ ۳٫۱۱ یا بالاتر و uv فایل ورد فارسی را می‌سازد و بررسی می‌کند. نمایش خروجی به LibreOffice و Poppler نیاز دارد."
+  },
+  "firdavsi-tech/tajik-toolkit/tajik-toolkit": {
+    "hash": "b588eaa590b417f1",
+    "text": "متن تاجیکی به خط سیریلیک را ویرایش می‌کند و از صفحات اسکن‌شدهٔ تاجیکی، سند ورد قالب‌بندی‌شده می‌سازد."
+  },
+  "eledah/persian-office-skills/xlsx": {
+    "hash": "f9a090f6ce1affd1",
+    "text": "با کتابخانهٔ openpyxl فایل اکسل فارسی می‌سازد و ویرایش می‌کند، فرمول و نمودار اضافه می‌کند و داده‌های CSV را وارد می‌کند."
+  },
+  "JM-2007-07/Nuvora/add-lesson-content": {
+    "hash": "0981c3aa9a0249c1",
+    "text": "به فایل‌های برنامهٔ درسی Nuvora درس و آزمون به زبان‌های تاجیکی، روسی و انگلیسی اضافه می‌کند."
+  },
+  "sepehr071/iran-mcp/faradars": {
+    "hash": "ba869f6849f7b6f2",
+    "text": "با سرور فقط‌خواندنی MCP فرادرس، دوره‌های فارسی، مدرسان، سرفصل‌ها و نظرهای کاربران را مقایسه می‌کند."
+  },
+  "Mohammadsdq/persian-skills/persian-exam-builder": {
+    "hash": "50338b1fb8a232a1",
+    "text": "بانک سؤال و پاسخ‌نامهٔ فارسی را برای قالب GIFT مودل یا چاپ راست‌به‌چپ آماده می‌کند."
+  },
+  "Mohammadsdq/persian-skills/persian-lesson-plan": {
+    "hash": "83c3756ab0905b4f",
+    "text": "طرح درس و جزوهٔ فارسی برای دانش‌آموزان را با هدف‌های آموزشی، زمان‌بندی فعالیت‌ها و روش ارزیابی آماده می‌کند."
+  },
+  "dwin-gharibi/QueraMCP/quera": {
+    "hash": "3b4fa157e4905a42",
+    "text": "درس برنامه‌نویسی، تمرین و مسئلهٔ مسابقه را به فارسی برای کوئرا می‌نویسد و نمره‌دهی خودکار را تنظیم می‌کند."
+  },
+  "qashqaeii/divarfiling-mobileapp/android-rtl-persian": {
+    "hash": "7e3414eaa2198c83",
+    "text": "در برنامهٔ Divar Filing با Jetpack Compose صفحه‌های فارسی راست‌به‌چپ و فیلدهای دسترس‌پذیر مبلغ، تلفن و تاریخ شمسی می‌سازد."
+  },
+  "hajm0usa/habit-tracker/compose-rtl-persian-ui": {
+    "hash": "d2310f11ef6331fa",
+    "text": "در صفحه‌های Compose، نمودارها و ویجت Glance برنامهٔ Kar-ha، نمایش قلم فارسی، ارقام و چیدمان راست‌به‌چپ را تنظیم می‌کند."
+  },
+  "m-hosseinpour/agent-skills/designing-persian-rtl-web-ui": {
+    "hash": "0befb91b59109f07",
+    "text": "جهت متن، قالب اعداد، نمایش در اندازه‌های مختلف و تایپوگرافی صفحات وب فارسی را بررسی می‌کند."
+  },
+  "MehranQadirian/skills/hci-android-native": {
+    "hash": "fd6b34b66148d965",
+    "text": "نمایش فارسی در Views و Compose اندروید را روی دستگاه یا شبیه‌ساز با TalkBack و متن درشت بررسی می‌کند."
+  },
+  "MehranQadirian/skills/hci-react-native": {
+    "hash": "3b61f89687869155",
+    "text": "چیدمان راست‌به‌چپ فارسی، اندازهٔ ناحیه‌های لمسی و عملکرد صفحه‌خوان را در React Native و Expo بررسی می‌کند."
+  },
+  "MehranQadirian/skills/hci-rtl-localization": {
+    "hash": "0ebafcd8f64a2b10",
+    "text": "موقعیت‌های ثابت چپ و راست را در CSS پیدا می‌کند و نمایش متن‌های دوجهته در رابط فارسی را بررسی می‌کند."
+  },
+  "Community-Access/accessibility-agents/i18n-accessibility": {
+    "hash": "9d1d10f9bf87a62a",
+    "text": "ویژگی‌های زبان و جهت، متن دوجهته و جای کنترل‌ها را در رابط وب فارسی بررسی می‌کند."
+  },
+  "zakariaf/Flutter-Skills/i18n-rtl-l10n": {
+    "hash": "4055a397031329fe",
+    "text": "برنامه‌های فلاتر را با رشته‌های ARB، ویجت‌های سازگار با جهت متن و قالب فارسی تاریخ و ارقام بومی‌سازی می‌کند."
+  },
+  "landco-llc/kumihan/kumihan-fa-review": {
+    "hash": "384f2f6454e2b39e",
+    "text": "تایپوگرافی و چیدمان فارسی را بدون تغییر فایل اصلی بازبینی می‌کند. نسخهٔ انگلیسی آن را a-ahandani با نام persian-typography-review تهیه کرده است."
+  },
+  "landco-llc/kumihan/kumihan-fa-web": {
+    "hash": "56db05177761121d",
+    "text": "رابط وب فارسی با حفظ نیم‌فاصله‌ها و متن دوجهته می‌سازد و نمایش نهایی را بررسی می‌کند."
+  },
+  "whyzgeek/persian-calligraphy-skill/persian-calligraphy": {
+    "hash": "227ed04ed60e82bd",
+    "text": "شعر فارسی را به خط نستعلیق یا شکسته‌نستعلیق در قالب SVG حروف‌چینی می‌کند و امکان تنظیم فاصله و چیدمان بیت‌ها را می‌دهد."
+  },
+  "bazidasi/persian-font-ui-skill/persian-font-use-skill": {
+    "hash": "64a4f2f2bff23216",
+    "text": "برای انتخاب قلم فارسی وب، فهرست قلم‌ها، اطلاعات مجوز و نمونه‌های بارگذاری با CSS را در اختیار طراح می‌گذارد."
+  },
+  "mjpt1/mahsaagent/persian-forms": {
+    "hash": "ad3d9bec762b56e0",
+    "text": "در Mahsaagent فرم ثبت‌نام و پرداخت با ورودی ارقام فارسی، خطا کنار هر فیلد و نمایش چپ‌به‌راست اطلاعات حساب می‌سازد."
+  },
+  "alirezamires/persian-ui-ux-skill/persian-marketplace-ui-ux": {
+    "hash": "8ba4ee20cf3064fb",
+    "text": "بازارگاه فارسی را با قیمت به تومان، تاریخ شمسی و مراحل پرداخت راست‌به‌چپ طراحی می‌کند."
+  },
+  "Drkamyar/persian-rtl-format/persian-rtl-format": {
+    "hash": "2ac0e48f8269e695",
+    "text": "با نویسه‌های کنترل جهت، نمایش متن ترکیبی فارسی و انگلیسی را در Claude Desktop تنظیم می‌کند."
+  },
+  "TronIsHere/vibefarsiui/persian-rtl-ui": {
+    "hash": "06e03dc57df9f53e",
+    "text": "با React و Tailwind رابط فارسی با ویژگی‌های منطقی CSS و فرم‌های دوجهته می‌سازد."
+  },
+  "sajadjanat/iran-market-skills/persian-rtl-ux": {
+    "hash": "16c1a628b4cb8031",
+    "text": "تمرکز صفحه‌کلید، ورود متن دوجهته و عملکرد کپی و جای‌گذاری را در برنامه‌های فارسی بررسی می‌کند."
+  },
+  "MiladJoodi/FarsiUI/persian-typography": {
+    "hash": "6623639e1af4b05b",
+    "text": "برای رابط‌های فارسی و لاتین قلم فارسی انتخاب می‌کند و ارتفاع سطر، ارقام و فاصله‌ها را تنظیم می‌کند."
+  },
+  "MiladJoodi/FarsiUI/rtl-data-visualization": {
+    "hash": "fdb03cc328c4514c",
+    "text": "با Recharts نمودار راست‌به‌چپ با ارقام فارسی می‌سازد و جای محورها، برچسب‌ها و راهنماها را تنظیم می‌کند."
+  },
+  "Baghlani/rtl-design/rtl-design": {
+    "hash": "3a25d7a68dedc9cb",
+    "text": "رابط وب یا فلاتر را با تایپوگرافی فارسی می‌سازد و چیدمان راست‌به‌چپ و نمایش متن دوجهته را بررسی می‌کند."
+  },
+  "Mindrally/skills/rtl-internationalization": {
+    "hash": "d243d6e4a8e140d9",
+    "text": "پشتیبانی از فارسی راست‌به‌چپ را در CSS و Tailwind بررسی می‌کند و تغییر جهت و جداسازی بخش‌های دوجهتهٔ متن را پیاده می‌کند."
+  },
+  "MohideenSheikSulaiman/rtl-ios-agent-skill/rtl-ios-skill": {
+    "hash": "06cbe115966c8fb8",
+    "text": "رابط راست‌به‌چپ را با قالب‌های محلی فارسی در SwiftUI و UIKit می‌سازد و آزمایش می‌کند."
+  },
+  "testland/qa/rtl-rendering-tester": {
+    "hash": "9abd1096c7bf719b",
+    "text": "با Playwright جهت صفحه، قرینه‌سازی چیدمان و تصویر صفحه در تنظیمات محلی فارسی را بررسی می‌کند."
+  },
+  "Abulfadl-Ahmadi/shadcn-persian/shadcn-persian": {
+    "hash": "d864faa5f5e0b6d7",
+    "text": "با مؤلفه‌های PersianLabs و shadcn/ui در React برای تاریخ شمسی، جزئیات پرداخت و نشانی ایرانی رابط می‌سازد."
+  },
+  "hajiahmadandishmand41-code/empire/afghanistan-localization": {
+    "hash": "1519b7469ab40b90",
+    "text": "فروشگاه Empire را با فرم راست‌به‌چپ، قیمت به افغانی و نشانی‌های افغانستان برای فارسی دری آماده می‌کند."
+  },
+  "majiidd/persiantools/convert-persian-dates": {
+    "hash": "e5df6ea94ea56989",
+    "text": "با کتابخانهٔ پایتون persiantools تاریخ شمسی و میلادی را به یکدیگر تبدیل می‌کند."
+  },
+  "TronIsHere/vibefarsiui/iran-validation": {
+    "hash": "8cbde8ba6be17cca",
+    "text": "درستی شماره تلفن، کد ملی، کد پستی و شماره شبای ایرانی را بررسی می‌کند."
+  },
+  "TronIsHere/vibefarsiui/jalali-calendar": {
+    "hash": "94c87f76626ef621",
+    "text": "تاریخ شمسی، هفته‌هایی که از شنبه آغاز می‌شوند و بازه‌های زمانی را به وقت تهران مدیریت می‌کند."
+  },
+  "mjpt1/mahsaagent/jalali-datepicker": {
+    "hash": "c3afac34a65b5a6e",
+    "text": "با react-multi-date-picker به فرم‌های React یا Next.js تقویم انتخاب تاریخ شمسی با برچسب‌های فارسی اضافه می‌کند."
+  },
+  "Sofsavdo/Sellzen.ai/localization-seo": {
+    "hash": "d2d70d902cc2db1a",
+    "text": "متن رابط کاربری و یادداشت‌های آموزشی Sellzen را به تاجیکی با خط سیریلیک به‌روز نگه می‌دارد."
+  },
+  "i18n-agent/i18nstack/localize-fa": {
+    "hash": "5065dfd2c9440c83",
+    "text": "متن‌های برنامه و مستندات را با حفظ جای متغیرها برای فارسی ایران یا دری افغانستان بومی‌سازی می‌کند."
+  },
+  "yurkinh/Plugin.Maui.Calendar/maui-calendar": {
+    "hash": "aa8d56df952fccf1",
+    "text": "در افزونهٔ تقویم دات‌نت MAUI برچسب‌های فارسی را برای تاریخ‌های میلادی تنظیم می‌کند."
+  },
+  "mohammad-abbasi-sh/persian-date-check/persian-date-check": {
+    "hash": "65cdde3f783ffaa3",
+    "text": "تاریخ‌های نامعتبر، روز هفتهٔ اشتباه و ناسازگاری میان تاریخ شمسی و میلادی را پیدا می‌کند."
+  },
+  "MehranQadirian/skills/persian-dates": {
+    "hash": "7f773647a4732859",
+    "text": "با اسکریپت پایتون تعداد روزها را حساب می‌کند و تاریخ شمسی و میلادی را به هم تبدیل می‌کند."
+  },
+  "a-ahandani/persianskills/persian-locales": {
+    "hash": "34b70afe427663a6",
+    "text": "قواعد تاریخ، واحد پول، ارقام و جمع بستن را در فارسی ایران، دری افغانستان و تاجیکی مقایسه می‌کند."
+  },
+  "a-ahandani/persianskills/persian-localization": {
+    "hash": "7999038d9e563a5b",
+    "text": "متن محصول را برای فارسی ایران، دری افغانستان یا تاجیکی به خط سیریلیک بومی‌سازی می‌کند."
+  },
+  "ariaramin/flutter-skills/persian-number-utility": {
+    "hash": "6320166f1c3e59b4",
+    "text": "با بستهٔ persian_number_utility در فلاتر، اعداد را قالب‌بندی و شناسه‌های ایرانی را اعتبارسنجی می‌کند."
+  },
+  "Mohammadsdq/persian-skills/persian-number-words": {
+    "hash": "d463721de3aad19b",
+    "text": "مبالغ، اعداد اعشاری و اعداد ترتیبی را برای فاکتور، چک و دیگر اسناد به حروف فارسی می‌نویسد."
+  },
+  "SAeedajf/ui-ux-skill/persian-rtl-localization": {
+    "hash": "1a2728f710049f81",
+    "text": "فرم‌ها و رابط کاربری را با توجه به متن دوجهته، قالب‌های محلی و تایپوگرافی برای فارسی بومی‌سازی می‌کند."
+  },
+  "TronIsHere/vibefarsiui/persian-seo": {
+    "hash": "30d69426d18507af",
+    "text": "با تنظیم fa-IR و hreflang و یکسان‌سازی حروف فارسی، فراداده‌های جست‌وجو و نشانی‌های وب را بومی‌سازی می‌کند."
+  },
+  "sadrmanesh/commerce-agent-skills/rtl-and-persian-localization": {
+    "hash": "d2a1adb548561541",
+    "text": "با ویژگی‌های منطقی CSS، اصلاح متن و قالب محلی قیمت و تاریخ، فروشگاه را برای کاربران فارسی‌زبان آماده می‌کند."
+  },
+  "miladfaz1995/unity-persian-localization-skill/unity-persian-localization": {
+    "hash": "e2df015bca49c454",
+    "text": "با بررسی متن‌ها، تنظیم قلم و اتصال درست حروف راست‌به‌چپ، بازی‌های یونیتی را فارسی می‌کند."
+  },
+  "parhumm/jaan-to/ux-microcopy-write": {
+    "hash": "73609082990b947d",
+    "text": "با افزونهٔ Jaan-to متن رابط کاربری را به فارسی و تاجیکی می‌نویسد. مجوز این مهارت انحصاری است."
+  },
+  "JM-2007-07/Nuvora/visual-qa": {
+    "hash": "d9128db97471be22",
+    "text": "صفحه‌های تاجیکی، روسی و انگلیسی Nuvora را از نظر بریده شدن متن، دسترسی با صفحه‌کلید و چیدمان موبایل آزمایش می‌کند."
+  },
+  "MiladJoodi/FarsiUI/agents-md-persian": {
+    "hash": "322236dd14d8d408",
+    "text": "برای همهٔ عامل‌های پروژه، دستورهای نگارش فارسی، چیدمان راست‌به‌چپ، تایپوگرافی و قالب‌های رایج ایران را تنظیم می‌کند."
+  },
+  "m-zia-rasa/Advanced-Persian-RAG-Chatbot/model-research": {
+    "hash": "572b8834893ecb63",
+    "text": "برای پروژهٔ Advanced Persian RAG Chatbot مجوز مدل‌ها، سخت‌افزار لازم و نتایج آزمون‌های فارسی و دری را مقایسه می‌کند."
+  },
+  "ParsBench/ParsBench/parsbench": {
+    "hash": "3d0386548dd07e45",
+    "text": "با کتابخانهٔ پایتون ParsBench عامل‌های فارسی را ارزیابی می‌کند و برابری تاریخ‌های شمسی و مبالغ ریالی و تومانی را می‌سنجد."
+  },
+  "m-zia-rasa/Advanced-Persian-RAG-Chatbot/persian-dari-text": {
+    "hash": "c26581f63867de63",
+    "text": "ارقام، ترکیب خط‌های مختلف و اصطلاحات محلی را در پروژهٔ Advanced Persian RAG Chatbot آزمایش می‌کند."
+  },
+  "mrparsaeian/persian-anti-slop/persian-natural-copy": {
+    "hash": "e8c6eb0325cd3bfe",
+    "text": "متن فارسی رابط کاربری و مارک‌داون را با ابزار همراه بررسی می‌کند. به نسخهٔ ۱۸ یا بالاتر Node.js نیاز دارد."
+  },
+  "a-ahandani/persianskills/persian-skill-evaluation": {
+    "hash": "eb1ab56f979297b2",
+    "text": "با روش بازبینی persianskills به مهارت‌های فارسی، دری و تاجیکی بر اساس پاسخ به درخواست‌های آزمایشی امتیاز می‌دهد. نسخهٔ اولیه است."
+  },
+  "MehranQadirian/skills/persian-text-processing": {
+    "hash": "3c175340045fec79",
+    "text": "با پایتون حروف فارسی، ارقام و فاصله‌ها را در مجموعه‌داده‌ها یکسان می‌کند و کلید جست‌وجو می‌سازد."
+  },
+  "hanyehkhl/persian-text-skill/persian-text-skill": {
+    "hash": "4de014aeb354ee31",
+    "text": "با ابزارهای پایتون همراه، حروف فارسی، ارقام، نیم‌فاصله و نشانه‌گذاری متن را یکسان می‌کند."
+  },
+  "ShayanHosseinzadeh/persian-unicode-safety/persian-unicode-safety": {
+    "hash": "9b8b2df6662cf285",
+    "text": "نویسه‌های خراب فارسی، خطاهای کدگذاری و مشکلات جهت متن را در فایل‌های کد یا خروجی پایانه پیدا و اصلاح می‌کند."
+  },
+  "m-zia-rasa/Advanced-Persian-RAG-Chatbot/rag-evaluation": {
+    "hash": "3b8f50e48c5e5208",
+    "text": "با مجموعه‌داده‌های نسخه‌بندی‌شده عملکرد Advanced Persian RAG Chatbot را برای فارسی ایران و دری افغانستان جداگانه می‌سنجد."
+  },
+  "Arian-Haddadi/excel-to-narrated-video/excel-to-narrated-video": {
+    "hash": "273e0b9816042bfd",
+    "text": "با پاورپوینت، Grok و ElevenLabs گزارش‌های مالی اکسل شرکت ایرانی را به ویدئوی فارسی با گویندگی برای جلسه تبدیل می‌کند."
+  },
+  "amdeilami/skills/farsi-diacritics": {
+    "hash": "889cdd38f03bd016",
+    "text": "برای بلندخوانی یا تبدیل متن به گفتار، با جست‌وجوی تلفظ در پایتون به متن فارسی حرکت و کسرهٔ اضافه می‌افزاید."
+  },
+  "mah92/hermes-persian-skills/hermes-persian-stt": {
+    "hash": "a7b7167fe6160c77",
+    "text": "با مدل بازشناسی گفتار Shenava-Koochik امکان تبدیل محلی گفتار فارسی به متن را به Hermes اضافه می‌کند."
+  },
+  "mah92/hermes-persian-skills/hermes-persian-tts": {
+    "hash": "03004b426254115f",
+    "text": "در Hermes با سرویس محلی MatchaTTS از متن فارسی صدا می‌سازد."
+  },
+  "Mrribvar/ig-persian/ig-persian": {
+    "hash": "5ea72facccfadad0",
+    "text": "برای اینستاگرام شروع جذاب، کپشن و متن ریلز فارسی می‌نویسد و زمان‌بندی را با سرعت گفتار فارسی می‌سنجد."
+  },
+  "notta-labs/notta-skills/notta-cli": {
+    "hash": "da4f079799c6bcc7",
+    "text": "با حساب کاربری و ابزار خط فرمان Notta گفتار فارسی را از فایل صوتی یا ویدئوی بارگذاری‌شده پیاده می‌کند."
+  },
+  "atmirrr/persian-motion-director/persian-motion-director": {
+    "hash": "0ad4bd5f3bb7eb84",
+    "text": "برای ویدئوی فارسی در Remotion یا وب، موشن‌گرافیک و تایپوگرافی متحرک طراحی می‌کند."
+  },
+  "aradazr/persian-reel/persian-reel": {
+    "hash": "defa083d1d676d5a",
+    "text": "ویدئوی سخنران فارسی‌زبان را با HyperFrames به ویدئوی عمودی با زیرنویس راست‌به‌چپ هماهنگ با گفتار تبدیل می‌کند."
+  },
+  "morpheusadam/persian-tts-writing/persian-tts-writing": {
+    "hash": "35ecac78ed4e5784",
+    "text": "برای تبدیل متن به گفتار، تلفظ‌های مبهم را مشخص می‌کند و متن بلند فارسی را به بخش‌های کوتاه‌تر تقسیم می‌کند."
+  },
+  "Mrmppro/persian-video-skill/persian-video": {
+    "hash": "21039428439de542",
+    "text": "با HyperFrames ویدئوی فارسی با حروف پیوسته و زیرنویس هماهنگ با گفتار می‌سازد یا ویرایش می‌کند."
+  },
+  "aligh98/persian-word-voice/persian-word-voice": {
+    "hash": "d9c3e5b61513e233",
+    "text": "با ElevenLabs نمونهٔ صوتی تلفظ واژه‌های فارسی را می‌سازد و بررسی می‌کند و برای واژه‌های هم‌نویسه خوانش‌های جداگانه آماده می‌کند."
+  },
+  "Alirezaaliniya/reel-motion-edit/reel-motion-edit": {
+    "hash": "e8a1d0f7cfebd1de",
+    "text": "ویدئوی عمودی فارسی را با موشن‌گرافیک GSAP و متن راست‌به‌چپ تدوین می‌کند."
+  },
+  "sepi2p/research-explainer-skill/research-explainer": {
+    "hash": "4096e63d03b9a674",
+    "text": "از پژوهش، ویدئوی آموزشی و اسلاید فارسی یا انگلیسی می‌سازد، ادعاها را با منابع می‌سنجد و از متن راست‌به‌چپ پشتیبانی می‌کند."
+  },
+  "KiaroSama/Revayat-Comic-Skill/revayat-comic": {
+    "hash": "2879c1890b672ffc",
+    "text": "کمیک را به فارسی ترجمه می‌کند و متن گفت‌وگوها را بدون تغییر قاب‌های اصلی در حباب‌ها می‌چیند."
+  },
+  "KiaroSama/Revayat-Subtitle-Skill/revayat-subtitle": {
+    "hash": "186ba64f6cf0b8d3",
+    "text": "زیرنویس انیمه را در قالب ASS یا SRT به فارسی ترجمه و ویرایش می‌کند. برای پیش‌نمایش به FFmpeg و libass نیاز دارد."
+  },
+  "KiaroSama/Revayat-Subtitle-Skill/revayat-subtitle-sync": {
+    "hash": "fb662c312fe40d1e",
+    "text": "با subsync زمان‌بندی زیرنویس فارسی SRT و ASS را اصلاح می‌کند. برای ورودی ویدئویی به FFmpeg نیاز دارد."
+  },
+  "EzatTabish/softnexa-motion-studio/softnexa-video": {
+    "hash": "076c52f20bc8c6b8",
+    "text": "در استودیوی Remotion شرکت Softnexa ویدئو با گویندگی دری، زیرنویس و تایپوگرافی راست‌به‌چپ می‌سازد."
+  },
+  "hosseinmirzapur/persian-stt-pipeline/transcript-polisher": {
+    "hash": "df004886a7b8726c",
+    "text": "خروجی تبدیل گفتار فارسی به متن را ویرایش و به مقاله‌ای خوانا و راست‌به‌چپ در قالب HTML تبدیل می‌کند."
+  },
+  "aligh98/tts-director/tts-director": {
+    "hash": "e6c022b7aa9d6e27",
+    "text": "برای تبدیل متن فارسی به گفتار، جمله‌بندی گفتاری، زمان‌بندی، مکث و تأکید را تنظیم می‌کند."
+  },
+  "morpheusadam/claude-code-skills/tube-farsi": {
+    "hash": "30f1a21b7469ce40",
+    "text": "برای ویدئوی آموزشی فارسی یوتیوب، متن گفتاری، عنوان، تصویر بندانگشتی و عناصر تصویری راست‌به‌چپ طراحی می‌کند."
+  },
+  "ThePlasmak/whisperx/whisperx": {
+    "hash": "7e92b34d406b8e0f",
+    "text": "با WhisperX گفتار فارسی را پیاده و زمان هر واژه را مشخص می‌کند و زیرنویس زمان‌دار SRT یا VTT می‌سازد."
+  },
+  "mounesi/youtube-skills-farsi/yt-chapters": {
+    "hash": "4ecc12d2f426bdff",
+    "text": "از زیرنویس فارسی زمان‌دار، فصل‌های ویدئوی یوتیوب را می‌سازد و با اسکریپت پایتون همراه زمان‌ها را بررسی می‌کند."
+  },
+  "mounesi/youtube-skills-farsi/yt-plan": {
+    "hash": "e757bb533d501aaf",
+    "text": "برای مخاطبان فارسی‌زبان برنامهٔ هفتگی یا ماهانهٔ انتشار در یوتیوب و اینستاگرام می‌چیند."
+  },
+  "mounesi/youtube-skills-farsi/yt-script": {
+    "hash": "191531a510f65f7a",
+    "text": "متن گفتاری ویدئوی فارسی را با امتیازدهی به شروع‌های پیشنهادی، زمان‌بندی بخش‌ها و تعیین نشانه‌های تصویری می‌نویسد."
+  },
+  "mounesi/youtube-skills-farsi/yt-subtitle": {
+    "hash": "67f6bde81bbbbda2",
+    "text": "در زیرنویس فارسی SRT و VTT نیم‌فاصله‌های جاافتاده، هم‌پوشانی زمانی و سرعت خواندن بیش از حد را پیدا می‌کند."
+  },
+  "miladaghdak/algotik-tse-skill/algotik-tse": {
+    "hash": "370dd45987cbebb4",
+    "text": "با بستهٔ پایتون algotik-tse داده‌های بورس، کالا و ارز ایران را دریافت می‌کند."
+  },
+  "sepehr071/iran-mcp/alibaba-ir": {
+    "hash": "aaf2faad247c1bbc",
+    "text": "با سرور فقط‌خواندنی MCP علی‌بابا پروازها، مسیرهای قطار و اتوبوس و اقامتگاه‌های ایران را جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/amar": {
+    "hash": "4558d01d13b301c9",
+    "text": "با سرور فقط‌خواندنی MCP مرکز آمار ایران، داده‌های سرشماری، تورم و اشتغال را پیدا می‌کند."
+  },
+  "sepehr071/iran-mcp/aparat": {
+    "hash": "f08ec56ae84df669",
+    "text": "با سرور فقط‌خواندنی MCP آپارات، ویدئوها، کانال‌ها و نظرها را جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/balad": {
+    "hash": "03171d75d89cef13",
+    "text": "با سرور فقط‌خواندنی MCP بلد، مکان‌ها، نشانی‌های فارسی و مسیرهای رانندگی را در ایران پیدا می‌کند."
+  },
+  "amirziveh/codal-skill/codal": {
+    "hash": "04f12a3b186d9a97",
+    "text": "در اطلاعیه‌های شرکت‌های ایرانی در کدال، صورت‌های مالی و گزارش‌های حسابرس را جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/digikala": {
+    "hash": "abb9fd87869c5751",
+    "text": "با سرور فقط‌خواندنی MCP دیجی‌کالا، کالاها را پیدا می‌کند، قیمت فروشندگان را مقایسه می‌کند و سابقهٔ قیمت و نظرها را می‌خواند."
+  },
+  "sepehr071/iran-mcp/divar": {
+    "hash": "b468357c550346e6",
+    "text": "با سرور فقط‌خواندنی MCP دیوار، آگهی‌های املاک، خودرو و دیگر دسته‌ها را در ایران جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/iran-cloud-status": {
+    "hash": "05c02918ecd41c00",
+    "text": "از طریق MCP اختلال‌ها، برنامهٔ نگهداری و تعرفه‌های منتشرشدهٔ شرکت‌های خدمات ابری ایران را بررسی می‌کند."
+  },
+  "sajadjanat/iran-market-skills/iran-product-benchmark": {
+    "hash": "f00bfd1e57d6e5e4",
+    "text": "بر اساس مشاهدات تاریخ‌دار در مرورگر یا برنامه، روش انجام یک کار مشخص را در سایت‌ها و برنامه‌های ایرانی مقایسه می‌کند."
+  },
+  "sepehr071/iran-mcp/iran-weather": {
+    "hash": "3a9e99984248128d",
+    "text": "از طریق دسترسی فقط‌خواندنی MCP، پیش‌بینی هوا، گزارش‌های ایستگاه‌ها و هشدارهای هواشناسی شهرهای ایران را پیدا می‌کند."
+  },
+  "sepehr071/iran-mcp/irantalent": {
+    "hash": "32ca1b92f19541ce",
+    "text": "با سرور فقط‌خواندنی MCP ایران‌تلنت، فرصت‌های شغلی، معرفی شرکت‌ها و نظرهای کاربران را جست‌وجو می‌کند."
+  },
+  "sepehr071/iran-mcp/jobinja": {
+    "hash": "c09343505c6f1df5",
+    "text": "با سرور فقط‌خواندنی MCP جابینجا، آگهی‌های استخدام و مشخصات شرکت‌های ایرانی را پیدا می‌کند."
+  },
+  "ThePudge/mp-torob-ai/mp-torob-ai": {
+    "hash": "b9ad80ee813fa448",
+    "text": "در پنل فروشندهٔ ترب، فهرست کالاها، مقایسهٔ قیمت‌ها و گزارش‌های تبلیغاتی را بررسی می‌کند."
+  },
+  "sepehr071/iran-mcp/quera": {
+    "hash": "7eb3e999f30ca402",
+    "text": "با سرور فقط‌خواندنی MCP کوئرا، فرصت‌های شغلی فناوری در ایران، مسابقه‌های برنامه‌نویسی و دوره‌ها را پیدا می‌کند."
+  },
+  "sepehr071/iran-mcp/raja": {
+    "hash": "ca8a9a980032a6fe",
+    "text": "با سرور فقط‌خواندنی MCP رجا، برنامهٔ حرکت قطارهای ایران، قیمت بلیت و صندلی‌های خالی را بررسی می‌کند."
+  },
+  "sepehr071/iran-mcp/time-ir": {
+    "hash": "0f7692ab697ad786",
+    "text": "با سرور MCP سایت Time.ir تعطیلات ایران را پیدا می‌کند و تاریخ را بین تقویم‌های شمسی، میلادی و قمری تبدیل می‌کند."
+  },
+  "sepehr071/iran-mcp/torob": {
+    "hash": "3a2adda909779014",
+    "text": "با سرور فقط‌خواندنی MCP ترب، قیمت فروشگاه‌های ایرانی و سابقهٔ تغییر قیمت را مقایسه می‌کند."
+  },
+  "erfnzdeh/arvancloud-agent-skill/arvancloud-api": {
+    "hash": "f2f7d744db002189",
+    "text": "با اطلاعات دسترسی سرویس، منابع ابر آروان از جمله شبکهٔ توزیع محتوا، رکوردهای DNS و فضای ذخیره‌سازی اشیا را مدیریت می‌کند."
+  },
+  "farsirouter-ai/farsirouter-skills/farsirouter-api": {
+    "hash": "6081df4204078b46",
+    "text": "با کلید API ارائه‌دهنده و کلاینت سازگار با OpenAI یا Anthropic برنامه را به درگاه مدل‌های FarsiRouter وصل می‌کند."
+  },
+  "farsirouter-ai/farsirouter-skills/farsirouter-setup": {
+    "hash": "16cbebfb2ce795c1",
+    "text": "با حساب کاربری و کلید API ارائه‌دهنده، عامل‌های برنامه‌نویسی را به FarsiRouter وصل می‌کند."
+  },
+  "netarz/gisoo-skills/gisoo": {
+    "hash": "21a8888a5ec1643d",
+    "text": "با کلید API گیسو به سرویس‌های متن، تصویر، صدا و تولید بردار گیسو متصل می‌شود."
+  },
+  "mah92/hermes-persian-skills/hermes-bale-messenger": {
+    "hash": "1ff656c25a114452",
+    "text": "با افزونهٔ پیام‌رسان و توکن ربات، Hermes Gateway را به بله وصل می‌کند."
+  },
+  "phantomf4321/Iranian-payment-gateways-skill/iranian-payment-gateways": {
+    "hash": "04292ba12b686d6a",
+    "text": "پرداخت زرین‌پال را در جنگو پیاده‌سازی و بررسی می‌کند و بازگشت از درگاه و تأیید تراکنش در سرور را پوشش می‌دهد."
+  },
+  "googool2/moadian-invoice/moadian-invoice": {
+    "hash": "2bee639b23dcb75e",
+    "text": "با ابزارهای آفلاین، فایل JSON صورت‌حساب الکترونیکی سامانهٔ مؤدیان را می‌سازد یا بررسی می‌کند و معنی کدهای رد را پیدا می‌کند."
+  },
+  "MiladJoodi/FarsiUI/neshan-maps": {
+    "hash": "4eb9f76c9a814d0d",
+    "text": "با کلید API نشان، نقشه، جست‌وجوی مکان، تبدیل نشانی به مختصات یا مسیریابی را به محصول اضافه می‌کند."
+  },
+  "MohamadMehdiDabestani/PManager/notifications-iran": {
+    "hash": "51842e694b9eae02",
+    "text": "برای PManager با سرویس‌های پیامک ایرانی، بله و ایتا مسیرهای اصلی و جایگزین ارسال اعلان را می‌سازد."
+  },
+  "MiladJoodi/FarsiUI/parspack-s3-upload": {
+    "hash": "cfb761cef153ee5f",
+    "text": "با اطلاعات دسترسی سرویس و نشانی‌های امضاشده، بارگذاری فایل در فضای S3 پارس‌پک را به Next.js اضافه می‌کند."
+  },
+  "MiladJoodi/FarsiUI/zarinpal-payment": {
+    "hash": "941b7457a9fae53c",
+    "text": "با شناسهٔ پذیرنده، تأیید تراکنش در سرور و تبدیل تومان به ریال، پرداخت زرین‌پال را در Next.js یا Node.js پیاده‌سازی می‌کند."
+  }
+}

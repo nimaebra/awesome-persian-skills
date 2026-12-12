@@ -42,3 +42,21 @@ Review the monthly [Check links workflow](https://github.com/nimaebra/awesome-pe
 Review open submissions and search GitHub and [skills.sh](https://www.skills.sh/) for Persian, Farsi, Dari and Tajik skills. Try locale codes such as `fa-IR` and `fa-AF` in searches scoped to `SKILL.md`. Choose featured repositories to illustrate distinct tasks from the catalog. Star badges supply context for each project.
 
 The original catalog text is available under [CC0 1.0](LICENSE). Upstream skills retain their own licenses.
+
+## Website and translations
+
+The website builds from the root catalog. Add skills and update descriptions in the English README as usual. The Persian guide supplies category names and group headings. The site takes its six starting suggestions from **Start here**. A copyable command requires a matching Skills.sh install link or a documented single-skill example in **Quick start**.
+
+Run the following from the repository root with Python 3 and Node.js 24.
+
+```sh
+cd website
+npm ci
+npm run dev
+```
+
+Restart the development server after editing Markdown. To check a production build, run `npm run check`, `npm run build` and `npm test` from the website directory. The local browser tests use Google Chrome. CI installs Chromium.
+
+To translate an entry, run `npm run catalog` in the website directory. Each translation warning includes a key and a fingerprint. Review the current English description and update the matching entry in [summaries.fa.json](website/summaries.fa.json) with the new Persian `text` and `hash`. Preserve dependencies, limitations and author credits. Leave version numbers and install figures to the exporter. Until a translation is ready, the site labels and shows the English description. The generated JSON is ignored by Git.
+
+The Website workflow checks pull requests and publishes successful builds from main to GitHub Pages. Fonts are served locally. [Geist](https://github.com/vercel/geist-font) and [Vazirmatn](https://github.com/rastikerdar/vazirmatn) use the SIL Open Font License. Icons come from [Lucide](https://lucide.dev/license).

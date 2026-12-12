@@ -72,7 +72,9 @@ def check_navigation(lines, categories, total, errors):
             errors.append((1, f"Show {count} {label} in the badge label and URL."))
 
 
-def check_catalog(readme):
+def parse_catalog(readme):
+    """Validate the catalog and collect the same rows for the website."""
+    records = []
     lines = list(markdown_lines(readme))
     errors = []
     skill_rows = set()
@@ -151,6 +153,17 @@ def check_catalog(readme):
             ):
                 errors.append((number, f"Link {owner} to https://github.com/{owner}/{repository} in the Publisher column."))
 
+            records.append({
+                "id": f"{owner}/{repository}/{name}",
+                "category": target,
+                "name": name,
+                "owner": owner,
+                "repository": repository,
+                "source": skill[2],
+                "author": re.sub(r'</?span(?: dir="rtl")?>|<wbr>', "", cells[2].partition(" · ")[2]),
+                "description": cells[1].replace("<wbr>", "").replace(r"\|", "|"),
+            })
+
         categories[target] = (title, len(skill_rows) - start)
         if len(skill_rows) == start:
             errors.append((header + 1, "Add at least one skill to this category."))
@@ -160,7 +173,12 @@ def check_catalog(readme):
             errors.append((number, "Place this skill row inside a catalog table."))
 
     check_navigation(lines, categories, len(skill_rows), errors)
-    return len(skill_rows), sorted(errors)
+    return records, len(skill_rows), sorted(errors)
+
+
+def check_catalog(readme):
+    _, count, errors = parse_catalog(readme)
+    return count, errors
 
 
 def main():
