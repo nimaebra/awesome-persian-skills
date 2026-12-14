@@ -22,8 +22,7 @@ const cliCommand = (s: Skill) => `npx skills add ${s.owner}/${s.repository} --sk
 const cleanHint = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
 const search = get<HTMLInputElement>('#query');
-const hero = get('#hero');
-const filterInner = get('.filter-inner');
+const sidebarSlot = get('#sidebar-slot');
 const nav = get('#categories');
 const aside = get('#panel');
 const sheet = get<HTMLDialogElement>('#sheet');
@@ -31,6 +30,7 @@ const rows = get('#rows');
 const details = get('#details');
 const langLink = get<HTMLAnchorElement>('#language');
 const themeToggle = get<HTMLButtonElement>('#theme-toggle');
+const viewToggleEl = get<HTMLElement>('.view-toggle');
 const viewGridBtn = get<HTMLButtonElement>('#view-grid');
 const viewListBtn = get<HTMLButtonElement>('#view-list');
 const filterCliBtn = get<HTMLButtonElement>('#filter-cli');
@@ -39,8 +39,8 @@ const activeFiltersEl = get('#active-filters');
 const mobileFilterLabel = get('#mobile-filter-label');
 const defaultTitle = document.title;
 const all = get('#label').textContent!;
-const hint = get('#caption').textContent!;
-const small = matchMedia('(max-width:767px)');
+const small = matchMedia('(max-width:959px)');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const byId = new Map(skills.map((s) => [s.id, s]));
 const byKey = new Map(categories.map((c) => [c.key, c]));
@@ -49,7 +49,7 @@ const groupTabs = [...document.querySelectorAll<HTMLButtonElement>('.group-tab')
 const groupNames = new Map(
   groupTabs
     .filter((b) => b.dataset.group)
-    .map((b) => [b.dataset.group!, b.querySelector('span:not(.dot):not(.tab-count)')?.textContent || '']),
+    .map((b) => [b.dataset.group!, b.querySelector('.group-label')?.textContent || '']),
 );
 const catShortLabels = new Map(
   links
@@ -195,10 +195,95 @@ function applyTheme(theme: 'light' | 'dark', persist = true) {
   }
 }
 
-function applyView(view: 'grid' | 'list', persist = true) {
+const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+function captureVisibleRects(limit = 22) {
+  const rects = new Map<HTMLElement, DOMRect>();
+  for (const child of rows.children) {
+    for (const anim of child.getAnimations()) anim.cancel();
+    if (rects.size >= limit || !(child instanceof HTMLElement)) continue;
+    const rect = child.getBoundingClientRect();
+    if (rect.bottom >= -120 && rect.top <= window.innerHeight + 120) {
+      rects.set(child, rect);
+    }
+  }
+  return rects;
+}
+
+function animateLayoutFlip(beforeRects: Map<HTMLElement, DOMRect>, mode: 'view' | 'filter' | 'search') {
+  if (reduceMotion.matches) return;
+  const maxVisible = 24;
+  let visibleCount = 0;
+  let enterIdx = 0;
+
+  for (const child of rows.children) {
+    if (!(child instanceof HTMLElement)) continue;
+    const next = child.getBoundingClientRect();
+    if (next.bottom < -120 || next.top > window.innerHeight + 120) continue;
+    if (++visibleCount > maxVisible) break;
+
+    const prev = beforeRects.get(child);
+    if (mode === 'view') {
+      if (prev) {
+        const dx = prev.left - next.left;
+        const dy = prev.top - next.top;
+        child.animate(
+          [
+            { opacity: 0.78, transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.985)` },
+            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+          ],
+          { duration: 260, easing: easeOut },
+        );
+      } else {
+        child.animate(
+          [
+            { opacity: 0, transform: 'translate3d(0, 8px, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+          ],
+          { duration: 200, easing: easeOut },
+        );
+      }
+    } else if (mode === 'filter') {
+      if (prev) {
+        const dx = prev.left - next.left;
+        const dy = prev.top - next.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          child.animate(
+            [
+              { transform: `translate3d(${dx}px, ${dy}px, 0)` },
+              { transform: 'translate3d(0, 0, 0)' },
+            ],
+            { duration: 250, easing: easeOut },
+          );
+        }
+      } else {
+        child.animate(
+          [
+            { opacity: 0, transform: 'translate3d(0, 8px, 0) scale(0.98)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+          ],
+          {
+            duration: 210,
+            delay: Math.min(enterIdx++ * 18, 108),
+            easing: easeOut,
+            fill: 'backwards',
+          },
+        );
+      }
+    } else if (mode === 'search' && !prev) {
+      child.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 130, easing: easeOut });
+    }
+  }
+}
+
+function applyView(view: 'grid' | 'list', persist = true, animate = false) {
+  const changed = rows.dataset.view !== view;
+  const beforeRects = animate && changed && !reduceMotion.matches ? captureVisibleRects() : undefined;
   rows.dataset.view = view;
+  viewToggleEl.dataset.active = view;
   viewGridBtn.setAttribute('aria-pressed', String(view === 'grid'));
   viewListBtn.setAttribute('aria-pressed', String(view === 'list'));
+  if (beforeRects) animateLayoutFlip(beforeRects, 'view');
   if (persist) {
     try {
       localStorage.setItem('aps-view', view);
@@ -288,7 +373,7 @@ function adapt() {
 
   if (sheet.open) sheet.close();
   document.body.append(get('#status'));
-  filterInner.append(nav);
+  sidebarSlot.append(nav);
   aside.append(details);
 
   if (target) {
@@ -369,7 +454,7 @@ function renderActiveFilters(
   }
 }
 
-function renderList() {
+function renderList(animateMode: 'none' | 'filter' | 'search' = 'none') {
   const cat = byKey.get(state.get('category') || '');
   const group = cat ? '' : state.get('group') || '';
   const owner = state.get('owner') || '';
@@ -398,27 +483,29 @@ function renderList() {
   get('kbd.shortcut').hidden = !!q;
   get('#clear').hidden = !q;
 
-  hero.dataset.compact = String(Boolean(q.trim() || cat || group || owner || attr));
-
   filterCliBtn.setAttribute('aria-pressed', String(attr === 'cli'));
   filterMcpBtn.setAttribute('aria-pressed', String(attr === 'mcp'));
 
   const activeGroup = cat ? groupSlugs[cat.groupEn] || '' : group;
   for (const tab of groupTabs) {
     const tabGroup = tab.dataset.group || '';
-    tab.setAttribute('aria-pressed', String(tabGroup === (group || (cat ? '' : ''))));
-    if (!tabGroup) tab.setAttribute('aria-pressed', String(!group && !cat));
-    else if (cat && tabGroup === activeGroup) tab.setAttribute('aria-pressed', 'true');
+    tab.setAttribute('aria-pressed', String(tabGroup === group));
+    tab.dataset.hasActive = String(Boolean(cat && tabGroup === activeGroup));
   }
 
   for (const link of links) {
     const linkFilter = link.dataset.filter || '';
-    const linkGroup = link.dataset.group || '';
-    link.setAttribute('aria-current', String(linkFilter === (cat?.key || '')));
-    link.hidden = Boolean(group && linkFilter && linkGroup !== group);
+    link.setAttribute(
+      'aria-current',
+      String(linkFilter === '' ? !cat && !group : linkFilter === (cat?.key || '')),
+    );
   }
 
-  mobileFilterLabel.textContent = cat ? catShortLabels.get(cat.key) || cat[lang] : t('Categories', 'دسته‌بندی‌ها');
+  mobileFilterLabel.textContent = cat
+    ? catShortLabels.get(cat.key) || cat[lang]
+    : group
+      ? groupNames.get(group) || t('Categories', 'دسته‌بندی‌ها')
+      : t('Categories', 'دسته‌بندی‌ها');
 
   get('#count').textContent = matches.length.toLocaleString(lang);
   get('#label').textContent = cat
@@ -428,9 +515,15 @@ function renderList() {
       : owner
         ? `${t('Skills by', 'مهارت‌های')} ${owner}`
         : all;
-  get('#caption').textContent = cat ? cleanHint(fa ? cat.hintFa : cat.hintEn) : hint;
+
+  const captionEl = get('#caption');
+  captionEl.textContent = cat ? cleanHint(fa ? cat.hintFa : cat.hintEn) : '';
+  captionEl.hidden = !cat;
 
   renderActiveFilters(cat, group, owner, attr, q);
+
+  const beforeRects =
+    animateMode !== 'none' && !reduceMotion.matches ? captureVisibleRects() : undefined;
 
   get('#empty').hidden = matches.length !== 0;
   rows.replaceChildren(
@@ -440,12 +533,14 @@ function renderList() {
       return row;
     }),
   );
+
+  if (beforeRects && animateMode !== 'none') animateLayoutFlip(beforeRects, animateMode);
 }
 
-function render(refresh = true) {
+function render(refresh = true, animateMode: 'none' | 'filter' | 'search' = 'none') {
   selected = byId.get(state.get('skill') || '');
   if (state.has('skill') && !selected) announce(t('Skill unavailable', 'این مهارت در فهرست نیست'));
-  if (refresh) renderList();
+  if (refresh) renderList(animateMode);
   langLink.href = otherLanguage + url(state).slice(location.pathname.length);
   document.title = selected ? selected.name + ' | ' + defaultTitle : defaultTitle;
   rows.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -456,7 +551,11 @@ function render(refresh = true) {
   adapt();
 }
 
-function navigate(changes: Record<string, string>, replace = false) {
+function navigate(
+  changes: Record<string, string>,
+  replace = false,
+  animateMode: 'none' | 'filter' | 'search' = 'filter',
+) {
   const scroll = window.scrollY;
   history.replaceState({ ...history.state, scroll }, '');
   for (const [k, v] of Object.entries(changes)) {
@@ -468,7 +567,7 @@ function navigate(changes: Record<string, string>, replace = false) {
   if (replace) history.replaceState(next, '', url(state));
   else history.pushState(next, '', url(state));
   navOpen = false;
-  render(refresh);
+  render(refresh, animateMode);
   if (!refresh) window.scrollTo(0, next.scroll);
   if (selected) get('#skill-name').focus({ preventScroll: true });
 }
@@ -547,7 +646,9 @@ document.addEventListener('click', (e) => {
   const groupTab = e.target.closest<HTMLButtonElement>('.group-tab');
   if (groupTab) {
     e.preventDefault();
-    navigate({ group: groupTab.dataset.group || '', category: '', skill: '' });
+    const targetGroup = groupTab.dataset.group || '';
+    navigate({ group: state.get('group') === targetGroup ? '' : targetGroup, category: '', skill: '' });
+    if (small.matches) get('#filters').focus();
     return;
   }
 
@@ -578,8 +679,8 @@ themeToggle.onclick = () => {
   applyTheme(current === 'dark' ? 'light' : 'dark');
 };
 
-viewGridBtn.onclick = () => applyView('grid');
-viewListBtn.onclick = () => applyView('list');
+viewGridBtn.onclick = () => applyView('grid', true, true);
+viewListBtn.onclick = () => applyView('list', true, true);
 
 get('#close').onclick = closePanel;
 get('#copy-link').onclick = () => copy(location.href);
@@ -601,7 +702,7 @@ get('#clear').onclick = () => {
   search.focus();
 };
 
-search.addEventListener('input', () => navigate({ q: search.value, skill: '' }, true));
+search.addEventListener('input', () => navigate({ q: search.value, skill: '' }, true, 'search'));
 
 document.addEventListener('keydown', (e) => {
   if (sheet.open) return;

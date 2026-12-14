@@ -31,8 +31,27 @@ for (const language of ['fa', 'en']) {
       ).toEqual([]);
       await page.locator('#theme-toggle').click();
 
+      // Default view hides duplicate #caption; selecting a category reveals its hint
+      await expect(page.locator('#caption')).toBeHidden();
+
+      // Desktop sidebar group filtering keeps all 11 category links visible and toggles cleanly
+      const langGroupBtn = page.locator('.sidebar-slot .group-tab[data-group="lang"]');
+      const langGroupCount = skills.filter((s) =>
+        ['writing-and-editing', 'poetry-literature-and-reference', 'translation-dari-and-tajik'].includes(
+          s.category,
+        ),
+      ).length;
+      await langGroupBtn.click();
+      await expect(langGroupBtn).toHaveAttribute('aria-pressed', 'true');
+      await expect(rows).toHaveCount(langGroupCount);
+      await expect(page.locator('nav [data-filter]:visible')).toHaveCount(categories.length + 1);
+      await langGroupBtn.click();
+      await expect(langGroupBtn).toHaveAttribute('aria-pressed', 'false');
+      await expect(rows).toHaveCount(skills.length);
+
       for (const cat of categories) {
         await page.locator(`nav [data-filter="${cat.key}"]`).click();
+        await expect(page.locator('#caption')).toBeVisible();
         await expect(rows).toHaveCount(cat.count);
         expect(await rows.evaluateAll((items) => items.map((a) => a.dataset.id))).toEqual(
           skills.filter((s) => s.category === cat.key).map((s) => s.id),
@@ -47,6 +66,15 @@ for (const language of ['fa', 'en']) {
   test(
     language + ' mobile and tablet navigation, keyboard and scroll restoration',
     async ({ page }) => {
+      await page.setViewportSize({ width: 768, height: 812 });
+      await page.goto(path);
+      await page.locator('#filters').click();
+      await expect(page.locator('dialog[data-mode="nav"]')).toBeVisible();
+      await page.locator('dialog[data-mode="nav"] .group-tab[data-group="docs"]').click();
+      await expect(page.locator('dialog[data-mode="nav"]')).toBeHidden();
+      await expect(page.locator('#active-filters .active-chip')).toHaveCount(1);
+      await page.locator('.clear-all-btn').click();
+
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(path);
 
@@ -140,11 +168,20 @@ test('theme, view switcher, publisher and capability filters, quick CLI copy', a
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.locator('#theme-toggle').click();
 
-  // Grid / List view switcher
+  // Grid / List view switcher & zero border flash in dark mode
+  await page.locator('#theme-toggle').click();
   await page.locator('#view-list').click();
   await expect(page.locator('#rows')).toHaveAttribute('data-view', 'list');
+  await expect(page.locator('.view-toggle')).toHaveAttribute('data-active', 'list');
+  const listBorderColor = await page
+    .locator('#rows[data-view="list"] .row')
+    .first()
+    .evaluate((el) => getComputedStyle(el).borderBottomColor);
+  expect(listBorderColor).toBe('rgb(42, 46, 53)');
   await page.locator('#view-grid').click();
   await expect(page.locator('#rows')).toHaveAttribute('data-view', 'grid');
+  await expect(page.locator('.view-toggle')).toHaveAttribute('data-active', 'grid');
+  await page.locator('#theme-toggle').click();
 
   // CLI filter + quick copy
   await page.locator('#filter-cli').click();
@@ -158,10 +195,15 @@ test('theme, view switcher, publisher and capability filters, quick CLI copy', a
   await page.locator('#filter-cli').click();
   await expect(page.locator('.row')).toHaveCount(skills.length);
 
-  // MCP filter
+  // MCP filter keeps hero and starters visible with zero height shift
+  const heroBoxBefore = await page.locator('#hero').boundingBox();
   await page.locator('#filter-mcp').click();
   const mcpSkills = skills.filter((s) => /mcp/i.test(`${s.en} ${s.repository} ${s.name}`));
   await expect(page.locator('.row')).toHaveCount(mcpSkills.length);
+  await expect(page.locator('#hero')).toBeVisible();
+  await expect(page.locator('#starters-section')).toBeVisible();
+  const heroBoxAfter = await page.locator('#hero').boundingBox();
+  expect(Math.abs(heroBoxAfter!.height - heroBoxBefore!.height)).toBeLessThan(1);
   await page.locator('#filter-mcp').click();
 
   // Publisher click filter
@@ -180,6 +222,7 @@ test('starter, command, report, related skill, guide and source action', async (
 }) => {
   await context.grantPermissions(['clipboard-write', 'clipboard-read']);
   await page.goto('./en/');
+  await expect(page.locator('.starter-chip .starter-slug').first()).toBeVisible();
   await page.locator('.starter-chip[data-id$="/rtl-design"]').click();
   await expect(page.locator('#source')).toHaveAttribute(
     'href',

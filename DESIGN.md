@@ -58,13 +58,12 @@ Muted mineral dot indicators (`7px`) distinguish the 5 top-level groups:
 
 ## Layout & Breakpoints
 
-- **Container**: `max-width: 1260px` centered (`margin-inline: auto`), natural document scrolling.
-- **Sticky Top Utility Bar (`60px` desktop / `56px` mobile)**: Brand mark, Suggest a skill, Light/Dark theme toggle, Language switch (`fa`/`en`), GitHub link.
-- **Search-First Hero**: Title, subtitle, live catalog stats, `/` & `Cmd/Ctrl+K` search input, and 6 "Start by task" chips (horizontal scroll rail on mobile `< 768px`, auto-collapses when filtering/searching).
-- **Sticky Filter Bar**: Group tabs + `CLI` / `MCP` attribute filters + `A–Z` / `Z–A` sort + Grid/List view switcher + wrapping subcategory pills on desktop (`≥ 768px`) or bottom sheet trigger on mobile (`< 768px`).
-- **Skill Grid & List**:
-  - `data-view="grid"`: 3 columns (`≥ 1120px`), 2 columns (`768px–1119px`), 1 column (`< 768px`).
-  - `data-view="list"`: Single-column structured rows with category, title/summary, and publisher/quick-action columns.
+- **Container**: `max-width: 1340px` centered (`margin-inline: auto`), natural document scrolling.
+- **Sticky Top Utility & Search Bar (`min-height: 60px` desktop / wraps search to row 2 at `≤ 959px`)**: Brand mark, always-reachable `/` & `Cmd/Ctrl+K` search input, Suggest a skill, Light/Dark theme toggle, Language switch (`fa`/`en`), GitHub link.
+- **Centered Architectural Hero**: 8-fold Isfahan Shamseh + open-book geometric medallion (`84×84`), centered display `<h1>`, subtitle, inline stats pill over a radial Girih dome spotlight, and always-visible prominent 6-task "Start by task" buttons with skill slugs (horizontal scroll rail on mobile `< 768px`). Zero layout shift when filtering.
+- **2-Column Catalog Shell**:
+  - **Sticky Sidebar Tree (`268px`, `≥ 960px`)**: Single unified hierarchy (`All skills` → `5 Groups` → `11 Categories` connected by subtle logical start guide lines); moves into the bottom sheet (`<dialog id="sheet">`) on tablet/mobile (`≤ 959px`).
+  - **Main Catalog Column**: Slim single-row toolbar (`Results title + count`, mobile `Categories` trigger at `≤ 959px`, `CLI` / `MCP` attribute filters, `A–Z` / `Z–A` sort, Grid/List switcher), contextual category hint (`#caption`, shown only when a category is selected), active filter chips, and skill grid/list (`3` columns `≥ 1240px`, `2` columns `640px–1239px`, `1` column `< 640px`).
 - **Slide-Over Detail Drawer (`<dialog id="sheet">`)**: `min(500px, 100vw)` anchored at `inset-inline-end: 0` (left in RTL, right in LTR), housing category link, copy link, publisher filter, version/CLI/MCP badges, description, verified CLI install command (only when `skill.install === true`), `SKILL.md` + repository CTAs, collapsible 3-step "How do I use a skill?" guide, related skills, and stale-entry report link.
 
 ---
@@ -73,5 +72,5 @@ Muted mineral dot indicators (`7px`) distinguish the 5 top-level groups:
 
 - **Zero nested interactive elements**: Cards use `<article class="row">` with a stretched `.card-link::after` hit target and `z-index: 2` on `.owner-btn` and `.quick-btn`.
 - **Keyboard Support**: `/` or `Cmd/Ctrl+K` focuses search, `Escape` closes active `<dialog>` or clears active search, `ArrowDown`/`ArrowUp`/`j`/`k` navigate between visible skill cards.
-- **Focus & Reduced Motion**: `2px solid var(--accent)` focus-visible rings; `@media (prefers-reduced-motion: reduce)` disables all animations and transitions.
+- **Focus & Motion**: `2px solid var(--accent)` `:focus-visible` rings (`:focus:not(:focus-visible)` suppresses mouse-click outline flashes); smooth sliding `.view-thumb` (`200ms cubic-bezier(0.23, 1, 0.32, 1)`) and interruptible WAAPI FLIP transitions for Grid/List switching and filtering; `@media (prefers-reduced-motion: reduce)` disables all animations and transitions.
 - **Verified Accessibility**: Zero `@axe-core/playwright` violations across both `fa` (RTL) and `en` (LTR) in both Light and Dark modes.

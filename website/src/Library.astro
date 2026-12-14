@@ -132,9 +132,33 @@ const mcpCount = catalog.skills.filter(isMcp).length;
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href={fa ? base : base + 'en/'}>
-          <img src={base + 'mark.svg'} width="32" height="32" alt="" />
+          <img src={base + 'mark.svg'} width="30" height="30" alt="" />
           <span>{title}</span>
         </a>
+        <div class="search-box" role="search">
+          <Icon name="search" />
+          <input
+            id="query"
+            type="search"
+            dir={fa ? 'rtl' : 'ltr'}
+            autocomplete="off"
+            spellcheck="false"
+            aria-label={t('Search skills', 'جست‌وجوی مهارت‌ها')}
+            placeholder={t(
+              'Search skills, publishers, tasks, or categories…',
+              'جست‌وجوی مهارت، سازنده، موضوع یا دسته‌بندی…',
+            )}
+          />
+          <kbd class="shortcut" title={t('Press / to focus search', 'کلید / برای جست‌وجو')}>/</kbd>
+          <button
+            id="clear"
+            type="button"
+            hidden
+            aria-label={t('Clear search', 'پاک کردن جست‌وجو')}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
         <div class="tools">
           <a
             class="suggest-link"
@@ -178,7 +202,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
     </header>
 
     <main>
-      <section class="hero" id="hero" aria-labelledby="hero-title" data-compact="false">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
         <svg class="hero-pattern" aria-hidden="true" width="100%" height="100%">
           <defs>
             <pattern id="girih" width="80" height="80" patternUnits="userSpaceOnUse">
@@ -194,214 +218,240 @@ const mcpCount = catalog.skills.filter(isMcp).length;
         </svg>
 
         <div class="hero-inner">
+          <svg
+            class="hero-emblem"
+            viewBox="0 0 120 120"
+            width="84"
+            height="84"
+            aria-hidden="true"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="54"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-opacity="0.28"
+              stroke-width="1"
+              stroke-dasharray="3 4"
+            />
+            <polygon
+              points="60,8 96.8,23.2 112,60 96.8,96.8 60,112 23.2,96.8 8,60 23.2,23.2"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-opacity="0.32"
+              stroke-width="1"
+            />
+            <rect
+              x="24"
+              y="24"
+              width="72"
+              height="72"
+              rx="4"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-opacity="0.52"
+              stroke-width="1.15"
+            />
+            <rect
+              x="24"
+              y="24"
+              width="72"
+              height="72"
+              rx="4"
+              transform="rotate(45 60 60)"
+              fill="var(--surface)"
+              fill-opacity="0.88"
+              stroke="var(--accent-border)"
+              stroke-width="1.25"
+            />
+            <circle cx="60" cy="8" r="2.2" fill="var(--accent)" />
+            <circle cx="112" cy="60" r="2.2" fill="var(--accent)" />
+            <circle cx="60" cy="112" r="2.2" fill="var(--accent)" />
+            <circle cx="8" cy="60" r="2.2" fill="var(--accent)" />
+            <circle cx="96.8" cy="23.2" r="2" fill="var(--warm-ink)" />
+            <circle cx="96.8" cy="96.8" r="2" fill="var(--warm-ink)" />
+            <circle cx="23.2" cy="96.8" r="2" fill="var(--warm-ink)" />
+            <circle cx="23.2" cy="23.2" r="2" fill="var(--warm-ink)" />
+            <g transform="translate(36 37)">
+              <path d="M1 7Q12 6 22 13V32Q13 25 1 26Z" fill="var(--accent)" />
+              <path d="M47 7Q36 6 26 13V32Q35 25 47 26Z" fill="var(--accent)" />
+              <path d="M25 10Q30 4 41 1V5Q32 6 25 10Z" fill="var(--accent-ink)" />
+              <circle cx="19.5" cy="36" r="3.1" fill="var(--accent)" />
+              <circle cx="28.5" cy="36" r="3.1" fill="var(--accent)" />
+              <circle cx="24" cy="43" r="3.1" fill="var(--warm-ink)" />
+            </g>
+          </svg>
+
           <div class="hero-head">
             <h1 id="hero-title" class="hero-title">{title}</h1>
-          <p class="hero-subtitle">{caption}</p>
-          <p class="hero-stats">
-            <span>{num(catalog.skills.length)} {t('skills', 'مهارت')}</span>
-            <span class="sep" aria-hidden="true">·</span>
-            <span>{num(catalog.categories.length)} {t('categories', 'دسته‌بندی')}</span>
-            <span class="sep" aria-hidden="true">·</span>
-            <span>{num(uniqueOwners)} {t('publishers', 'سازنده')}</span>
-          </p>
-        </div>
-
-        <div class="search-box" role="search">
-          <Icon name="search" />
-          <input
-            id="query"
-            type="search"
-            dir={fa ? 'rtl' : 'ltr'}
-            autocomplete="off"
-            spellcheck="false"
-            aria-label={t('Search skills', 'جست‌وجوی مهارت‌ها')}
-            placeholder={t(
-              'Search skills, publishers, tasks, or categories…',
-              'جست‌وجوی مهارت، سازنده، موضوع یا دسته‌بندی…',
-            )}
-          />
-          <kbd class="shortcut" title={t('Press / to focus search', 'کلید / برای جست‌وجو')}>/</kbd>
-          <button
-            id="clear"
-            type="button"
-            hidden
-            aria-label={t('Clear search', 'پاک کردن جست‌وجو')}
-          >
-            <Icon name="close" />
-          </button>
-        </div>
-
-        <div id="starters-section" class="starters-wrap">
-          <span class="starters-label">
-            <Icon name="sparkles" />
-            <span>{t('Start by task', 'از اینجا شروع کنید')}</span>
-          </span>
-          <div class="starters">
-            {
-              starters.map((s) => (
-                <a class="starter-chip" data-id={s.id} href={'?skill=' + s.id}>
-                  <Icon name={s.name === 'yt-subtitle' ? 'captions' : s.category} />
-                  <span class="starter-task">{s.task}</span>
-                  <bdi class="starter-slug" dir="ltr">
-                    {s.name}
-                  </bdi>
-                </a>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="filter-bar">
-      <div class="filter-inner">
-        <div class="filter-top">
-          <button id="filters" type="button" class="mobile-filter-btn">
-            <Icon name="filter" />
-            <span id="mobile-filter-label">{t('Categories', 'دسته‌بندی‌ها')}</span>
-            <Icon name="down" />
-          </button>
-
-          <div
-            class="group-tabs"
-            role="group"
-            aria-label={t('Category groups', 'گروه‌های دسته‌بندی')}
-          >
-            <button type="button" class="group-tab" data-group="" aria-pressed="true">
-              <span>{t('All', 'همه')}</span>
-              <span class="tab-count">{num(catalog.skills.length)}</span>
-            </button>
-            {
-              groups.map((g) => (
-                <button type="button" class="group-tab" data-group={g.slug} aria-pressed="false">
-                  <span class="dot" data-group={g.slug} aria-hidden="true" />
-                  <span>{g.label}</span>
-                  <span class="tab-count">{num(g.count)}</span>
-                </button>
-              ))
-            }
+            <p class="hero-subtitle">{caption}</p>
+            <p class="hero-stats">
+              <span>{num(catalog.skills.length)} {t('skills', 'مهارت')}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>{num(catalog.categories.length)} {t('categories', 'دسته‌بندی')}</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>{num(uniqueOwners)} {t('publishers', 'سازنده')}</span>
+            </p>
           </div>
 
-          <div class="toolbar-controls">
-            <button
-              id="filter-cli"
-              type="button"
-              class="attr-btn"
-              data-attr="cli"
-              aria-pressed="false"
-              title={t('Installable via npx skills add', 'مهارت‌های قابل نصب با دستور CLI')}
-            >
-              <Icon name="terminal" />
-              <span>CLI</span>
-              <span class="attr-count">{num(cliCount)}</span>
-            </button>
-            <button
-              id="filter-mcp"
-              type="button"
-              class="attr-btn"
-              data-attr="mcp"
-              aria-pressed="false"
-              title={t('Model Context Protocol (MCP) skills', 'مهارت‌های مبتنی بر پروتکل MCP')}
-            >
-              <Icon name="plug" />
-              <span>MCP</span>
-              <span class="attr-count">{num(mcpCount)}</span>
-            </button>
-            <button
-              id="sort"
-              type="button"
-              title={t('Reverse alphabetical order', 'تغییر ترتیب الفبایی')}
-            >
-              <Icon name="sort" />
-              <bdi dir="ltr">A–Z</bdi>
-            </button>
-            <div class="view-toggle" role="group" aria-label={t('View mode', 'حالت نمایش')}>
-              <button
-                id="view-grid"
-                type="button"
-                data-view="grid"
-                aria-pressed="true"
-                aria-label={t('Grid view', 'نمایش شبکه‌ای')}
-                title={t('Grid view', 'نمایش شبکه‌ای')}
-              >
-                <Icon name="all" />
-              </button>
-              <button
-                id="view-list"
-                type="button"
-                data-view="list"
-                aria-pressed="false"
-                aria-label={t('List view', 'نمایش فهرستی')}
-                title={t('List view', 'نمایش فهرستی')}
-              >
-                <Icon name="list" />
-              </button>
+          <div id="starters-section" class="starters-wrap">
+            <span class="starters-label">
+              <Icon name="sparkles" />
+              <span>{t('Start by task', 'از اینجا شروع کنید')}</span>
+            </span>
+            <div class="starters">
+              {
+                starters.map((s) => (
+                  <a class="starter-chip" data-id={s.id} href={'?skill=' + s.id}>
+                    <Icon name={s.name === 'yt-subtitle' ? 'captions' : s.category} />
+                    <span class="starter-task">{s.task}</span>
+                    <bdi class="starter-slug" dir="ltr">
+                      {s.name}
+                    </bdi>
+                  </a>
+                ))
+              }
             </div>
           </div>
         </div>
+      </section>
 
-        <nav id="categories" aria-label={t('Categories', 'دسته‌بندی‌ها')}>
-          <div class="mobile-title">
-            <strong>{t('Categories', 'دسته‌بندی‌ها')}</strong>
-            <button type="button" class="dismiss" aria-label={t('Close', 'بستن')}>
-              <Icon name="close" />
-            </button>
-          </div>
-          <div class="nav-scroll">
-            <a href="?" data-filter="" data-group="" aria-current="true">
-              <Icon name="all" />
-              <span>{all}</span>
-              <span class="cat-count">{num(catalog.skills.length)}</span>
-            </a>
-            {
-              catalog.categories.map((cat, i) => {
-                const slug = groupSlugs[cat.groupEn] || 'other';
-                return (
-                  <>
-                    {cat[groupKey] !== catalog.categories[i - 1]?.[groupKey] && (
-                      <h2 class="nav-group-title">{cat[groupKey]}</h2>
-                    )}
-                    <a
-                      data-filter={cat.key}
-                      data-group={slug}
-                      title={cat[lang]}
-                      href={'?category=' + cat.key}
+      <div class="main-inner">
+        <div class="catalog-shell">
+          <aside id="sidebar-slot" class="sidebar-slot">
+            <nav id="categories" aria-label={t('Categories', 'دسته‌بندی‌ها')}>
+              <div class="mobile-title">
+                <strong>{t('Categories', 'دسته‌بندی‌ها')}</strong>
+                <button type="button" class="dismiss" aria-label={t('Close', 'بستن')}>
+                  <Icon name="close" />
+                </button>
+              </div>
+              <div class="nav-scroll">
+                <a class="nav-all" href="?" data-filter="" data-group="" aria-current="true">
+                  <Icon name="all" />
+                  <span>{all}</span>
+                  <span class="cat-count">{num(catalog.skills.length)}</span>
+                </a>
+                {
+                  groups.map((g) => (
+                    <div class="nav-group" data-group={g.slug}>
+                      <button type="button" class="group-tab" data-group={g.slug} aria-pressed="false">
+                        <span class="dot" data-group={g.slug} aria-hidden="true" />
+                        <span class="group-label">{g.label}</span>
+                        <span class="tab-count">{num(g.count)}</span>
+                      </button>
+                      <div class="nav-group-items">
+                        {catalog.categories
+                          .filter((cat) => (groupSlugs[cat.groupEn] || 'other') === g.slug)
+                          .map((cat) => (
+                            <a
+                              data-filter={cat.key}
+                              data-group={g.slug}
+                              title={cat[lang]}
+                              href={'?category=' + cat.key}
+                            >
+                              <Icon name={icons[cat.key] ? cat.key : 'book'} />
+                              <span>{(!fa && short[cat.key]) || cat[lang]}</span>
+                              <span class="cat-count">{num(cat.count)}</span>
+                            </a>
+                          ))}
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+              <a
+                class="suggest mobile-suggest"
+                href={repo + '/issues/new?template=suggest-skill.yml'}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="plus" />
+                <span>{t('Suggest a skill', 'پیشنهاد مهارت')}</span>
+              </a>
+            </nav>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-header">
+              <div class="catalog-toolbar">
+                <div class="catalog-heading">
+                  <h2 class="results-title" aria-live="polite">
+                    <span id="label">{all}</span>
+                    <span id="count">{num(catalog.skills.length)}</span>
+                  </h2>
+                  <button id="filters" type="button" class="mobile-filter-btn">
+                    <Icon name="filter" />
+                    <span id="mobile-filter-label">{t('Categories', 'دسته‌بندی‌ها')}</span>
+                    <Icon name="down" />
+                  </button>
+                </div>
+
+                <div class="toolbar-controls">
+                  <button
+                    id="filter-cli"
+                    type="button"
+                    class="attr-btn"
+                    data-attr="cli"
+                    aria-pressed="false"
+                    title={t('Installable via npx skills add', 'مهارت‌های قابل نصب با دستور CLI')}
+                  >
+                    <Icon name="terminal" />
+                    <span>CLI</span>
+                    <span class="attr-count">{num(cliCount)}</span>
+                  </button>
+                  <button
+                    id="filter-mcp"
+                    type="button"
+                    class="attr-btn"
+                    data-attr="mcp"
+                    aria-pressed="false"
+                    title={t('Model Context Protocol (MCP) skills', 'مهارت‌های مبتنی بر پروتکل MCP')}
+                  >
+                    <Icon name="plug" />
+                    <span>MCP</span>
+                    <span class="attr-count">{num(mcpCount)}</span>
+                  </button>
+                  <button
+                    id="sort"
+                    type="button"
+                    title={t('Reverse alphabetical order', 'تغییر ترتیب الفبایی')}
+                  >
+                    <Icon name="sort" />
+                    <bdi dir="ltr">A–Z</bdi>
+                  </button>
+                  <div class="view-toggle" data-active="grid" role="group" aria-label={t('View mode', 'حالت نمایش')}>
+                    <span class="view-thumb" aria-hidden="true" />
+                    <button
+                      id="view-grid"
+                      type="button"
+                      data-view="grid"
+                      aria-pressed="true"
+                      aria-label={t('Grid view', 'نمایش شبکه‌ای')}
+                      title={t('Grid view', 'نمایش شبکه‌ای')}
                     >
-                      <Icon name={icons[cat.key] ? cat.key : 'book'} />
-                      <span>{(!fa && short[cat.key]) || cat[lang]}</span>
-                      <span class="cat-count">{num(cat.count)}</span>
-                    </a>
-                  </>
-                );
-              })
-            }
-          </div>
-          <a
-            class="suggest mobile-suggest"
-            href={repo + '/issues/new?template=suggest-skill.yml'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="plus" />
-            <span>{t('Suggest a skill', 'پیشنهاد مهارت')}</span>
-          </a>
-        </nav>
-      </div>
-    </div>
+                      <Icon name="all" />
+                    </button>
+                    <button
+                      id="view-list"
+                      type="button"
+                      data-view="list"
+                      aria-pressed="false"
+                      aria-label={t('List view', 'نمایش فهرستی')}
+                      title={t('List view', 'نمایش فهرستی')}
+                    >
+                      <Icon name="list" />
+                    </button>
+                  </div>
+                </div>
+              </div>
 
-    <div class="main-inner">
-        <div class="heading">
-          <div class="line">
-            <h2 class="results-title" aria-live="polite">
-              <span id="label">{all}</span>
-              <span id="count">{num(catalog.skills.length)}</span>
-            </h2>
-          </div>
-          <p id="caption">{caption}</p>
-          <div id="active-filters" class="active-filters" hidden></div>
-        </div>
+              <p id="caption" hidden></p>
+              <div id="active-filters" class="active-filters" hidden></div>
+            </div>
 
-        <div id="results">
+            <div id="results">
           <div id="rows" data-view="grid">
             {
               catalog.skills.slice(0, 18).map((s) => {
@@ -520,8 +570,10 @@ const mcpCount = catalog.skills.filter(isMcp).length;
             {t('Browse the full catalog on GitHub', 'مشاهدهٔ فهرست کامل در گیت‌هاب')}
           </a>
         </noscript>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
     <section class="guide-strip" aria-labelledby="guide-heading">
       <div class="guide-inner">
