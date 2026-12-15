@@ -112,7 +112,7 @@ test('search, distinct identities, switches, deep links and reset', async ({ pag
   await expect(input).toBeFocused();
 
   await input.fill('نيم فاصله');
-  await expect(page.locator('.row .name').filter({ hasText: 'persian-writing' })).toBeVisible();
+  await expect(page.locator('.row .name').filter({ hasText: /^persian-writing$/ })).toBeVisible();
 
   await input.fill('QuErA');
   const rows = page.locator('.row');
