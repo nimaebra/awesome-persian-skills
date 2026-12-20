@@ -1,7 +1,7 @@
 # Awesome Persian Skills
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![316 skills](https://img.shields.io/badge/skills-316-087F73)](#browse-by-category)
+[![322 skills](https://img.shields.io/badge/skills-322-087F73)](#browse-by-category)
 [![11 categories](https://img.shields.io/badge/categories-11-365CA8)](#browse-by-category)
 [![CC0 1.0](https://img.shields.io/badge/license-CC0_1.0-555)](LICENSE)
 [![Check links](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml/badge.svg)](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml)
@@ -29,7 +29,7 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Language and literature**
 
-- ✍️ [Writing and editing](#writing-and-editing) (32)
+- ✍️ [Writing and editing](#writing-and-editing) (35)
 - 🌐 [Translation, Dari and Tajik](#translation-dari-and-tajik) (17)
 - 📚 [Poetry, literature and reference](#poetry-literature-and-reference) (16)
 
@@ -40,9 +40,9 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Development and localization**
 
-- 🎨 [RTL interfaces and typography](#rtl-interfaces-and-typography) (39)
+- 🎨 [RTL interfaces and typography](#rtl-interfaces-and-typography) (40)
 - 📅 [Localization and regional formats](#localization-and-regional-formats) (34)
-- 🧪 [Text processing and AI evaluation](#text-processing-and-ai-evaluation) (15)
+- 🧪 [Text processing and AI evaluation](#text-processing-and-ai-evaluation) (16)
 
 **Speech and media**
 
@@ -50,7 +50,7 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Iranian ecosystem**
 
-- 🇮🇷 [Iranian services and discovery](#iranian-services-and-discovery) (63)
+- 🇮🇷 [Iranian services and discovery](#iranian-services-and-discovery) (64)
 - 🔌 [Iranian APIs and integrations](#iranian-apis-and-integrations) (18)
 
 [Featured projects](#featured-projects) · [Further discovery](#further-discovery) · [Contributing](#contributing) · [License](#license)
@@ -104,6 +104,7 @@ Draft a letter, polish technical prose or adapt copy for a particular audience.
 | [native-farsi](https://github.com/shervinshirkubi/native-farsi/blob/main/SKILL.md) | Write natural Persian prose, scripts, and translations across registers while avoiding English syntactic calques. | [shervin<wbr>shirkubi](https://github.com/shervinshirkubi/native-farsi) |
 | [natural-persian-text-editor](https://github.com/SamanQasempour/persian-skills/blob/main/natural-persian-text-editor/SKILL.md) | Analyze and refine existing Persian prose for natural phrasing, grammar, half-spaces, and rhythm without altering meaning. | [Saman<wbr>Qasempour](https://github.com/SamanQasempour/persian-skills) |
 | [negaresh](https://github.com/Aricept094/negaresh/blob/main/skills/negaresh/SKILL.md) | Write, edit, and proofread Persian prose against sourced grammar and orthography rules, with an optional `negaresh` CLI and MCP checker. | [Aricept094](https://github.com/Aricept094/negaresh) |
+| [persian-adminis<wbr>trative-writing](https://github.com/hgolmohammadi/persian-administrative-writing-skill/blob/main/skills/persian-administrative-writing/SKILL.md) | Draft Persian letters and replies for different recipients, marking missing dates and reference numbers for confirmation. [Installs](https://www.skills.sh/hgolmohammadi/persian-administrative-writing-skill/persian-administrative-writing) `v0.1.0` | [hgolmohammadi](https://github.com/hgolmohammadi/persian-administrative-writing-skill) |
 | [persian-brand-copy](https://github.com/sajadjanat/iran-market-skills/blob/main/skills/persian-brand-copy/SKILL.md) | Develop Persian campaign, landing page, and product copy for a defined audience and channel. | [sajadjanat](https://github.com/sajadjanat/iran-market-skills) |
 | [persian-conver<wbr>sational](https://github.com/TronIsHere/vibefarsiui/blob/main/registry/skills/persian-conversational/SKILL.md) | Write informal Persian for chats, support replies, captions and onboarding. | [TronIsHere](https://github.com/TronIsHere/vibefarsiui) |
 | [persian-editing](https://github.com/alirezach/Persian-Journalism-skills-for-AI/blob/main/skills/persian-editing/SKILL.md) | Edit Persian sentences and punctuation while preserving quotations, terminology and voice. Experimental. `v0.2.0` | [alirezach](https://github.com/alirezach/Persian-Journalism-skills-for-AI) |
@@ -112,9 +113,11 @@ Draft a letter, polish technical prose or adapt copy for a particular audience.
 | [persian-humanizer](https://github.com/astronuttt/persian-writing-skills/blob/main/skills/persian-humanizer/SKILL.md) | Rewrite stiff or AI-sounding Persian product copy into natural, fact-focused prose without informal slang. `v1.1.0` | [astronuttt](https://github.com/astronuttt/persian-writing-skills) |
 | [persian-language](https://github.com/nimaansari/persian-language/blob/main/SKILL.md) | Add Persian translation, spelling, and register guidance to an OpenClaw workflow. | [nimaansari](https://github.com/nimaansari/persian-language) |
 | [persian-meaning-clarity](https://github.com/dashatan/persian-meaning-clarity/blob/master/SKILL.md) | Rewrite Persian support replies and technical explanations with clear referents and familiar technical terms. `v1.0.0` | [dashatan](https://github.com/dashatan/persian-meaning-clarity) |
+| [persian-native-writer](https://github.com/cymboltech/persian-writing-toolkit-skill/blob/main/skills/persian-native-writer/SKILL.md) | Turn notes into Iranian Persian prose for a specific audience and flag gaps in the supplied facts. [Installs](https://www.skills.sh/cymboltech/persian-writing-toolkit-skill/persian-native-writer) | [cymboltech](https://github.com/cymboltech/persian-writing-toolkit-skill) |
 | [persian-ortho<wbr>graphy](https://github.com/a-ahandani/persianskills/blob/main/skills/persian-orthography/SKILL.md) | Check Persian spelling and word spacing against the Academy of Persian Language and Literature’s rules. `v1.0.0` | [a-ahandani](https://github.com/a-ahandani/persianskills) · persian<wbr>skills (Edyt) |
 | [persian-ortho<wbr>graphy-and-style](https://github.com/m4tinbeigi-official/hermes-literary-translation-mastery/blob/main/skills/productivity/persian-orthography-and-style/SKILL.md) | Standardize Persian orthography, punctuation, half-spaces, and character encoding across books, scripts, and articles. `v1.0.0` | [m4tinbeigi-official](https://github.com/m4tinbeigi-official/hermes-literary-translation-mastery) · Hermes Agent |
 | [persian-product-copywriter](https://github.com/astronuttt/persian-writing-skills/blob/main/skills/persian-product-copywriter/SKILL.md) | Write Persian product pages and SEO metadata with the companion extraction and editing skills. `v2.2.0` | [astronuttt](https://github.com/astronuttt/persian-writing-skills) |
+| [persian-product-copy<wbr>writing](https://github.com/cymboltech/persian-writing-toolkit-skill/blob/main/skills/persian-product-copywriting/SKILL.md) | Write Persian product pages, button labels and FAQs using verified features and consistent terminology. [Installs](https://www.skills.sh/cymboltech/persian-writing-toolkit-skill/persian-product-copywriting) | [cymboltech](https://github.com/cymboltech/persian-writing-toolkit-skill) |
 | [persian-prompt-compiler](https://github.com/milad-sol/persian-prompt-compiler-skill/blob/main/persian-prompt-compiler/SKILL.md) | Turn a Persian request into a precise English agent prompt and provide a Persian back-translation for review. | [milad-sol](https://github.com/milad-sol/persian-prompt-compiler-skill) |
 | [persian-research-writing](https://github.com/alaeys-cell/persian-research-writing/blob/main/skills/persian-research-writing/SKILL.md) | Plan Persian theses and scientific papers using staged research, source organization, and right-to-left Word forms. | [alaeys-cell](https://github.com/alaeys-cell/persian-research-writing) |
 | [persian-simple-tech](https://github.com/astronuttt/persian-writing-skills/blob/main/skills/persian-simple-tech/SKILL.md) | Write concise Persian technical documentation and guides using controlled-language sentence length and terminology rules. `v1.1.0` | [astronuttt](https://github.com/astronuttt/persian-writing-skills) |
@@ -292,6 +295,7 @@ Design and test right-to-left layouts, choose typefaces and keep mixed scripts r
 | [rtl-design](https://github.com/Baghlani/rtl-design/blob/main/skills/rtl-design/SKILL.md) | Build and review web or Flutter interfaces using Persian typography and checks for mixed-direction text. [Installs](https://www.skills.sh/baghlani/rtl-design/rtl-design) `v0.1.0` | [Baghlani](https://github.com/Baghlani/rtl-design) · abolfazl-baghlani |
 | [rtl-inter<wbr>national<wbr>ization](https://github.com/Mindrally/skills/blob/main/rtl-internationalization/SKILL.md) | Audit CSS and Tailwind layouts for Persian RTL support and implement direction switching and bidirectional text isolation. | [Mindrally](https://github.com/Mindrally/skills) |
 | [rtl-ios-skill](https://github.com/MohideenSheikSulaiman/rtl-ios-agent-skill/blob/maaster/rtl-ios-skill/SKILL.md) | Build and test right-to-left SwiftUI and UIKit interfaces with Persian locale formatting. | [Mohideen<wbr>Sheik<wbr>Sulaiman](https://github.com/MohideenSheikSulaiman/rtl-ios-agent-skill) |
+| [rtl-layout](https://github.com/mjpt1/mahsaagent/blob/main/skills/rtl-layout/SKILL.md) | Convert CSS layouts to RTL while preserving focus order and keeping code and email fields left-to-right. | [mjpt1](https://github.com/mjpt1/mahsaagent) |
 | [rtl-rendering-tester](https://github.com/testland/qa/blob/main/plugins/qa-localization/skills/rtl-rendering-tester/SKILL.md) | Use Playwright to check Persian page direction, layout mirroring, and locale screenshots. [Installs](https://www.skills.sh/testland/qa/rtl-rendering-tester) | [testland](https://github.com/testland/qa) |
 | [rtl-typography](https://github.com/TEKAweb/TEKA_raast/blob/main/skills/rtl-typography/SKILL.md) | Configure Persian web fonts, line height, Persian digits, punctuation, and ZWNJ cleanup with a bundled Python fixer. | [TEKAweb](https://github.com/TEKAweb/TEKA_raast) |
 | [rtlify](https://github.com/idanlevi1/rtlify/blob/main/plugin/skills/rtlify/SKILL.md) | Scan and fix physical CSS, Tailwind classes, unflipped icons, and bidi spans for Persian and RTL apps via the `rtlify-ai` CLI. | [idanlevi1](https://github.com/idanlevi1/rtlify) |
@@ -356,6 +360,7 @@ Normalize datasets, diagnose Unicode issues and compare how agents handle Persia
 | [model-research](https://github.com/m-zia-rasa/Advanced-Persian-RAG-Chatbot/blob/main/.claude/skills/model-research/SKILL.md) | Compare model licenses, hardware needs and Persian and Dari benchmarks for the Advanced Persian RAG Chatbot. | [m-zia-rasa](https://github.com/m-zia-rasa/Advanced-Persian-RAG-Chatbot) |
 | [parsbench](https://github.com/ParsBench/ParsBench/blob/main/skills/parsbench/SKILL.md) | Evaluate Persian agents with the ParsBench Python library, including checks for equivalent Jalali dates and rial or toman amounts. | [ParsBench](https://github.com/ParsBench/ParsBench) |
 | [persian-dari-text](https://github.com/m-zia-rasa/Advanced-Persian-RAG-Chatbot/blob/main/.claude/skills/persian-dari-text/SKILL.md) | Test digits, mixed scripts and regional terms in the Advanced Persian RAG Chatbot. | [m-zia-rasa](https://github.com/m-zia-rasa/Advanced-Persian-RAG-Chatbot) |
+| [persian-language-pro](https://github.com/unix0linux/sasan-skills/blob/main/skills/persian-language-pro/SKILL.md) | Normalize Persian search terms and check letters, digits and half-spaces. The optional Python 3 linter lives in the repository’s tools folder. [Installs](https://www.skills.sh/unix0linux/sasan-skills/persian-language-pro) `v1.0.0` | [unix0linux](https://github.com/unix0linux/sasan-skills) · Sasan |
 | [persian-natural-copy](https://github.com/mrparsaeian/persian-anti-slop/blob/main/skills/persian-natural-copy/SKILL.md) | Lint Persian UI strings and Markdown with the bundled Node.js 18+ checker. `v1.0.0` | [mrparsaeian](https://github.com/mrparsaeian/persian-anti-slop) |
 | [persian-skill-evaluation](https://github.com/a-ahandani/persianskills/blob/main/skills/persian-skill-evaluation/SKILL.md) | Score Persian, Dari and Tajik skills against test prompts using the persianskills review workflow. Draft. `v0.1.0` | [a-ahandani](https://github.com/a-ahandani/persianskills) · persian<wbr>skills (Edyt) |
 | [persian-text-normalizer](https://github.com/Mohammadsdq/persian-skills/blob/main/skills/persian-text-normalizer/SKILL.md) | Normalize Persian letters, digits, spacing, and punctuation in text files using the bundled Python normalizer. | [Mohammad<wbr>sdq](https://github.com/Mohammadsdq/persian-skills) |
@@ -434,6 +439,7 @@ Some Iran MCP servers may need an Iranian IP address. If you use a proxy, choose
 | [divar](https://github.com/sepehr071/iran-mcp/blob/main/plugins/divar/skills/divar/SKILL.md) | Search Iranian real estate, vehicle, and other classified listings through the read-only Divar MCP server. | [sepehr071](https://github.com/sepehr071/iran-mcp) |
 | [doctoreto](https://github.com/sepehr071/iran-mcp/blob/main/plugins/doctoreto/skills/doctoreto/SKILL.md) | Search Iranian doctors, visit fees, clinic appointments, and labs through the unofficial read-only Doctoreto MCP server. | [sepehr071](https://github.com/sepehr071/iran-mcp) |
 | [emalls-ir](https://github.com/sepehr071/iran-mcp/blob/main/plugins/emalls-ir/skills/emalls-ir/SKILL.md) | Compare offers from Iranian shops and check a product’s price history through the read-only Emalls MCP server. [Installs](https://www.skills.sh/sepehr071/iran-mcp/emalls-ir) | [sepehr071](https://github.com/sepehr071/iran-mcp) |
+| [exiryab](https://github.com/sepehr071/iran-mcp/blob/main/plugins/exiryab/skills/exiryab/SKILL.md) | Find doctors in Iran by name, city or specialty and check clinic hours. The read-only exiryab-mcp server sends searches to ExirYab. The plugin uses the PolyForm Noncommercial license. [Installs](https://www.skills.sh/sepehr071/iran-mcp/exiryab) | [sepehr071](https://github.com/sepehr071/iran-mcp) |
 | [flytoday](https://github.com/sepehr071/iran-mcp/blob/main/plugins/flytoday/skills/flytoday/SKILL.md) | Search Iranian and international flights, hotels, trains, and buses through the unofficial read-only Flytoday MCP server. | [sepehr071](https://github.com/sepehr071/iran-mcp) |
 | [iran-apps](https://github.com/sepehr071/iran-mcp/blob/main/plugins/iran-apps/skills/iran-apps/SKILL.md) | Compare Android app versions and ratings on Cafe Bazaar and Myket through the read-only Iran Apps MCP server. Read the [proxy warning](https://www.skills.sh/sepehr071/iran-mcp/iran-apps/security/snyk). [Installs](https://www.skills.sh/sepehr071/iran-mcp/iran-apps) | [sepehr071](https://github.com/sepehr071/iran-mcp) |
 | [iran-brokers](https://github.com/sepehr071/iran-mcp/blob/main/plugins/iran-brokers/skills/iran-brokers/SKILL.md) | Retrieve Iranian stock, fund, option, bond, and gold market data from Mofid and Agah brokers through the read-only MCP server. | [sepehr071](https://github.com/sepehr071/iran-mcp) |
