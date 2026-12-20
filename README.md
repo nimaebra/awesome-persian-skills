@@ -1,7 +1,7 @@
 # Awesome Persian Skills
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![315 skills](https://img.shields.io/badge/skills-315-087F73)](#browse-by-category)
+[![316 skills](https://img.shields.io/badge/skills-316-087F73)](#browse-by-category)
 [![11 categories](https://img.shields.io/badge/categories-11-365CA8)](#browse-by-category)
 [![CC0 1.0](https://img.shields.io/badge/license-CC0_1.0-555)](LICENSE)
 [![Check links](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml/badge.svg)](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml)
@@ -35,7 +35,7 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Documents and education**
 
-- 📄 [Documents, Markdown and publishing](#documents-markdown-and-publishing) (37)
+- 📄 [Documents, Markdown and publishing](#documents-markdown-and-publishing) (38)
 - 🎓 [Education and learning](#education-and-learning) (11)
 
 **Development and localization**
@@ -219,6 +219,7 @@ Recover scanned pages, edit Word files and prepare reports, spreadsheets and sli
 | [persian-word-edit](https://github.com/faithsaly5-stack/Antigravity-PDF-to-Docx/blob/main/.agents/skills/persian-word-edit/SKILL.md) | Edit existing Persian Word documents using `officecli` DOM replacements so complex-script fonts and RTL properties stay intact. | [faithsaly5-stack](https://github.com/faithsaly5-stack/Antigravity-PDF-to-Docx) |
 | [persian-word-report](https://github.com/faithsaly5-stack/Antigravity-PDF-to-Docx/blob/main/.agents/skills/persian-word-report/SKILL.md) | Build and export Persian academic Word reports and theses with mixed-script formula isolation and Word COM PDF export. | [faithsaly5-stack](https://github.com/faithsaly5-stack/Antigravity-PDF-to-Docx) |
 | [pptx](https://github.com/eledah/persian-office-skills/blob/main/pptx/SKILL.md) | Create and edit Persian or bilingual PowerPoint decks with `python-pptx`. `v0.1.0` | [eledah](https://github.com/eledah/persian-office-skills) · Eledah (eledah), Hermes Agent |
+| [professional-<wbr>powerpoint](https://github.com/MrAmiram/powerpoint-creator-skill/blob/main/professional-powerpoint/SKILL.md) | Create editable Persian and English slides in Codex with right-to-left Persian text and sources in each slide’s notes. Standalone builds need Node.js 20+, npm and Python 3.10+. PDF export requires desktop PowerPoint on Windows and the theme fonts. | [MrAmiram](https://github.com/MrAmiram/powerpoint-creator-skill) |
 | [proposal-writer](https://github.com/Far26had/claude-proposal-writer/blob/main/SKILL.md) | Draft Persian software or consulting proposals with scope, milestones, pricing, and a right-to-left PDF layout. | [Far26had](https://github.com/Far26had/claude-proposal-writer) |
 | [rendercv](https://github.com/rendercv/rendercv-skill/blob/main/skills/rendercv/SKILL.md) | Generate résumés from YAML with Persian labels and dates using the RenderCV CLI. [Installs](https://www.skills.sh/rendercv/rendercv-skill/rendercv) | [rendercv](https://github.com/rendercv/rendercv-skill) |
 | [research-method<wbr>ology-academic-writing](https://github.com/peditx/research-methodology-academic-writing/blob/main/SKILL.md) | Structure Persian academic theses, proposals, and literature reviews using international and Iranian university citation standards. `v1.0.0` | [peditx](https://github.com/peditx/research-methodology-academic-writing) · PeDitX (Hermes Agent) |
