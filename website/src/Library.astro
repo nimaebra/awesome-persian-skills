@@ -105,28 +105,22 @@ const mcpCount = catalog.skills.filter(isMcp).length;
         document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
-    {
-      fa && (
-        <script is:inline>
-          try {
-            if (!location.search && localStorage.getItem('aps-lang') === 'en')
-              location.replace('./en/');
-          } catch {}
-        </script>
-      )
-    }
+    {fa && <script is:inline>
+      try {
+        if (!location.search && localStorage.getItem('aps-lang') === 'en')
+          location.replace('./en/');
+      } catch {}
+    </script>}
   </head>
   <body>
     <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-      {
-        Object.entries(icons).map(([name, nodes]) => (
-          <symbol id={'i-' + name} viewBox="0 0 24 24">
-            {nodes.map(([Tag, attrs]) => (
-              <Tag {...attrs} />
-            ))}
-          </symbol>
-        ))
-      }
+      {Object.entries(icons).map(([name, nodes]) => (
+        <symbol id={'i-' + name} viewBox="0 0 24 24">
+          {nodes.map(([Tag, attrs]) => (
+            <Tag {...attrs} />
+          ))}
+        </symbol>
+      ))}
     </svg>
 
     <header class="topbar">
@@ -149,7 +143,9 @@ const mcpCount = catalog.skills.filter(isMcp).length;
               'جست‌وجوی مهارت، سازنده، موضوع یا دسته‌بندی…',
             )}
           />
-          <kbd class="shortcut" title={t('Press / to focus search', 'کلید / برای جست‌وجو')}>/</kbd>
+          <kbd class="shortcut" title={t('Press / to focus search', 'کلید / برای جست‌وجو')}>
+            /
+          </kbd>
           <button
             id="clear"
             type="button"
@@ -191,9 +187,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
             rel="noopener noreferrer"
           >
             <svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor">
-              <path
-                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 018 3.45c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"
-              />
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 018 3.45c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z" />
             </svg>
             <span>GitHub</span>
           </a>
@@ -218,13 +212,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
         </svg>
 
         <div class="hero-inner">
-          <svg
-            class="hero-emblem"
-            viewBox="0 0 120 120"
-            width="84"
-            height="84"
-            aria-hidden="true"
-          >
+          <svg class="hero-emblem" viewBox="0 0 120 120" width="84" height="84" aria-hidden="true">
             <circle
               cx="60"
               cy="60"
@@ -284,14 +272,26 @@ const mcpCount = catalog.skills.filter(isMcp).length;
           </svg>
 
           <div class="hero-head">
-            <h1 id="hero-title" class="hero-title">{title}</h1>
+            <h1 id="hero-title" class="hero-title">
+              {title}
+            </h1>
             <p class="hero-subtitle">{caption}</p>
             <p class="hero-stats">
-              <span>{num(catalog.skills.length)} {t('skills', 'مهارت')}</span>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>{num(catalog.categories.length)} {t('categories', 'دسته‌بندی')}</span>
-              <span class="sep" aria-hidden="true">·</span>
-              <span>{num(uniqueOwners)} {t('publishers', 'سازنده')}</span>
+              <span>
+                {num(catalog.skills.length)} {t('skills', 'مهارت')}
+              </span>
+              <span class="sep" aria-hidden="true">
+                ·
+              </span>
+              <span>
+                {num(catalog.categories.length)} {t('categories', 'دسته‌بندی')}
+              </span>
+              <span class="sep" aria-hidden="true">
+                ·
+              </span>
+              <span>
+                {num(uniqueOwners)} {t('publishers', 'سازنده')}
+              </span>
             </p>
           </div>
 
@@ -301,17 +301,15 @@ const mcpCount = catalog.skills.filter(isMcp).length;
               <span>{t('Start by task', 'از اینجا شروع کنید')}</span>
             </span>
             <div class="starters">
-              {
-                starters.map((s) => (
-                  <a class="starter-chip" data-id={s.id} href={'?skill=' + s.id}>
-                    <Icon name={s.name === 'yt-subtitle' ? 'captions' : s.category} />
-                    <span class="starter-task">{s.task}</span>
-                    <bdi class="starter-slug" dir="ltr">
-                      {s.name}
-                    </bdi>
-                  </a>
-                ))
-              }
+              {starters.map((s) => (
+                <a class="starter-chip" data-id={s.id} href={'?skill=' + s.id}>
+                  <Icon name={s.name === 'yt-subtitle' ? 'captions' : s.category} />
+                  <span class="starter-task">{s.task}</span>
+                  <bdi class="starter-slug" dir="ltr">
+                    {s.name}
+                  </bdi>
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -333,33 +331,36 @@ const mcpCount = catalog.skills.filter(isMcp).length;
                   <span>{all}</span>
                   <span class="cat-count">{num(catalog.skills.length)}</span>
                 </a>
-                {
-                  groups.map((g) => (
-                    <div class="nav-group" data-group={g.slug}>
-                      <button type="button" class="group-tab" data-group={g.slug} aria-pressed="false">
-                        <span class="dot" data-group={g.slug} aria-hidden="true" />
-                        <span class="group-label">{g.label}</span>
-                        <span class="tab-count">{num(g.count)}</span>
-                      </button>
-                      <div class="nav-group-items">
-                        {catalog.categories
-                          .filter((cat) => (groupSlugs[cat.groupEn] || 'other') === g.slug)
-                          .map((cat) => (
-                            <a
-                              data-filter={cat.key}
-                              data-group={g.slug}
-                              title={cat[lang]}
-                              href={'?category=' + cat.key}
-                            >
-                              <Icon name={icons[cat.key] ? cat.key : 'book'} />
-                              <span>{(!fa && short[cat.key]) || cat[lang]}</span>
-                              <span class="cat-count">{num(cat.count)}</span>
-                            </a>
-                          ))}
-                      </div>
+                {groups.map((g) => (
+                  <div class="nav-group" data-group={g.slug}>
+                    <button
+                      type="button"
+                      class="group-tab"
+                      data-group={g.slug}
+                      aria-pressed="false"
+                    >
+                      <span class="dot" data-group={g.slug} aria-hidden="true" />
+                      <span class="group-label">{g.label}</span>
+                      <span class="tab-count">{num(g.count)}</span>
+                    </button>
+                    <div class="nav-group-items">
+                      {catalog.categories
+                        .filter((cat) => (groupSlugs[cat.groupEn] || 'other') === g.slug)
+                        .map((cat) => (
+                          <a
+                            data-filter={cat.key}
+                            data-group={g.slug}
+                            title={cat[lang]}
+                            href={'?category=' + cat.key}
+                          >
+                            <Icon name={icons[cat.key] ? cat.key : 'book'} />
+                            <span>{(!fa && short[cat.key]) || cat[lang]}</span>
+                            <span class="cat-count">{num(cat.count)}</span>
+                          </a>
+                        ))}
                     </div>
-                  ))
-                }
+                  </div>
+                ))}
               </div>
               <a
                 class="suggest mobile-suggest"
@@ -407,7 +408,10 @@ const mcpCount = catalog.skills.filter(isMcp).length;
                     class="attr-btn"
                     data-attr="mcp"
                     aria-pressed="false"
-                    title={t('Model Context Protocol (MCP) skills', 'مهارت‌های مبتنی بر پروتکل MCP')}
+                    title={t(
+                      'Model Context Protocol (MCP) skills',
+                      'مهارت‌های مبتنی بر پروتکل MCP',
+                    )}
                   >
                     <Icon name="plug" />
                     <span>MCP</span>
@@ -421,7 +425,12 @@ const mcpCount = catalog.skills.filter(isMcp).length;
                     <Icon name="sort" />
                     <bdi dir="ltr">A–Z</bdi>
                   </button>
-                  <div class="view-toggle" data-active="grid" role="group" aria-label={t('View mode', 'حالت نمایش')}>
+                  <div
+                    class="view-toggle"
+                    data-active="grid"
+                    role="group"
+                    aria-label={t('View mode', 'حالت نمایش')}
+                  >
                     <span class="view-thumb" aria-hidden="true" />
                     <button
                       id="view-grid"
@@ -452,198 +461,208 @@ const mcpCount = catalog.skills.filter(isMcp).length;
             </div>
 
             <div id="results">
-          <div id="rows" data-view="grid">
-            {
-              catalog.skills.slice(0, 18).map((s) => {
-                const cat = catMap.get(s.category)!;
-                const slug = groupSlugs[cat.groupEn] || 'other';
-                const mcp = isMcp(s);
-                const catLabel = (!fa && short[cat.key]) || cat[lang];
-                return (
-                  <article
-                    class="row"
-                    data-id={s.id}
-                    data-category={s.category}
-                    data-group={slug}
-                  >
-                    <div class="row-top">
-                      <span class="cat-badge" data-group={slug}>
-                        <span class="cat-dot" aria-hidden="true" />
-                        <span class="cat-name">{catLabel}</span>
-                      </span>
-                      <div class="row-badges">
-                        <span class="badge badge-cli" hidden={!s.install}>
-                          CLI
+              <div id="rows" data-view="grid">
+                {catalog.skills.slice(0, 18).map((s) => {
+                  const cat = catMap.get(s.category)!;
+                  const slug = groupSlugs[cat.groupEn] || 'other';
+                  const mcp = isMcp(s);
+                  const catLabel = (!fa && short[cat.key]) || cat[lang];
+                  return (
+                    <article
+                      class="row"
+                      data-id={s.id}
+                      data-category={s.category}
+                      data-group={slug}
+                    >
+                      <div class="row-top">
+                        <span class="cat-badge" data-group={slug}>
+                          <span class="cat-dot" aria-hidden="true" />
+                          <span class="cat-name">{catLabel}</span>
                         </span>
-                        <span class="badge badge-mcp" hidden={!mcp}>
-                          MCP
-                        </span>
-                        <bdi class="badge badge-ver" dir="ltr" hidden={!s.version}>
-                          {s.version}
-                        </bdi>
-                      </div>
-                    </div>
-
-                    <div class="row-body">
-                      <h3 class="row-title">
-                        <a class="card-link" data-id={s.id} href={'?skill=' + s.id}>
-                          <bdi class="name" dir="ltr">
-                            {s.name}
+                        <div class="row-badges">
+                          <span class="badge badge-cli" hidden={!s.install}>
+                            CLI
+                          </span>
+                          <span class="badge badge-mcp" hidden={!mcp}>
+                            MCP
+                          </span>
+                          <bdi class="badge badge-ver" dir="ltr" hidden={!s.version}>
+                            {s.version}
                           </bdi>
-                        </a>
-                      </h3>
-                      <p class="summary" dir="auto">
-                        {s[lang] || s.en}
-                      </p>
-                    </div>
+                        </div>
+                      </div>
 
-                    <div class="row-footer">
-                      <button
-                        type="button"
-                        class="owner-btn"
-                        data-owner={s.owner}
-                        title={t(
-                          'Show all skills by this publisher',
-                          'نمایش همهٔ مهارت‌های این سازنده',
-                        )}
-                      >
-                        <Icon name="user" />
-                        <bdi class="owner" dir="ltr">
-                          {s.owner}
-                        </bdi>
-                      </button>
-                      <div class="quick-slot">
+                      <div class="row-body">
+                        <h3 class="row-title">
+                          <a class="card-link" data-id={s.id} href={'?skill=' + s.id}>
+                            <bdi class="name" dir="ltr">
+                              {s.name}
+                            </bdi>
+                          </a>
+                        </h3>
+                        <p class="summary" dir="auto">
+                          {s[lang] || s.en}
+                        </p>
+                      </div>
+
+                      <div class="row-footer">
                         <button
                           type="button"
-                          class="quick-btn quick-copy"
-                          data-copy-id={s.id}
-                          hidden={!s.install}
+                          class="owner-btn"
+                          data-owner={s.owner}
+                          title={t(
+                            'Show all skills by this publisher',
+                            'نمایش همهٔ مهارت‌های این سازنده',
+                          )}
                         >
-                          <Icon name="copy" />
-                          <span>{t('Copy CLI', 'کپی دستور')}</span>
+                          <Icon name="user" />
+                          <bdi class="owner" dir="ltr">
+                            {s.owner}
+                          </bdi>
                         </button>
-                        <a
-                          class="quick-btn quick-source"
-                          href={s.source}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          hidden={s.install}
-                        >
-                          <span>SKILL.md</span>
-                          <Icon name="arrowUpRight" />
-                        </a>
+                        <div class="quick-slot">
+                          <button
+                            type="button"
+                            class="quick-btn quick-copy"
+                            data-copy-id={s.id}
+                            hidden={!s.install}
+                          >
+                            <Icon name="copy" />
+                            <span>{t('Copy CLI', 'کپی دستور')}</span>
+                          </button>
+                          <a
+                            class="quick-btn quick-source"
+                            href={s.source}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            hidden={s.install}
+                          >
+                            <span>SKILL.md</span>
+                            <Icon name="arrowUpRight" />
+                          </a>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })
-            }
-          </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-          <div id="empty" hidden>
-            <Icon name="empty" />
-            <h2>{t('No matching skills', 'مهارتی پیدا نشد')}</h2>
-            <p id="empty-hint">
+              <div id="empty" hidden>
+                <Icon name="empty" />
+                <h2>{t('No matching skills', 'مهارتی پیدا نشد')}</h2>
+                <p id="empty-hint">
+                  {t(
+                    'Try another search term or clear active filters.',
+                    'عبارت دیگری جست‌وجو کنید یا فیلترهای فعال را پاک کنید.',
+                  )}
+                </p>
+                <div class="empty-actions">
+                  <button type="button" class="primary" id="reset">
+                    {t('Clear filters', 'پاک کردن فیلترها')}
+                  </button>
+                  <a
+                    class="secondary-btn"
+                    href={repo + '/issues/new?template=suggest-skill.yml'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="plus" />
+                    <span>{t('Suggest a skill', 'پیشنهاد مهارت')}</span>
+                  </a>
+                </div>
+              </div>
+
+              <noscript>
+                <a href={repo}>
+                  {t('Browse the full catalog on GitHub', 'مشاهدهٔ فهرست کامل در گیت‌هاب')}
+                </a>
+              </noscript>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="guide-strip" aria-labelledby="guide-heading">
+        <div class="guide-inner">
+          <div class="guide-head">
+            <h2 id="guide-heading">
+              {t('How AI agent skills work', 'چطور از مهارت‌های هوش مصنوعی استفاده کنیم؟')}
+            </h2>
+            <p>
               {t(
-                'Try another search term or clear active filters.',
-                'عبارت دیگری جست‌وجو کنید یا فیلترهای فعال را پاک کنید.',
+                'Each skill is a lightweight folder centered on a SKILL.md instruction file for Claude Code, Cursor, Codex, and compatible agents.',
+                'هر مهارت یک پوشهٔ سبک با محوریت فایل راهنمای SKILL.md است که در Claude Code، Cursor، Codex و دیگر عامل‌ها قابل استفاده است.',
               )}
             </p>
-            <div class="empty-actions">
-              <button type="button" class="primary" id="reset">
-                {t('Clear filters', 'پاک کردن فیلترها')}
-              </button>
-              <a
-                class="secondary-btn"
-                href={repo + '/issues/new?template=suggest-skill.yml'}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="plus" />
-                <span>{t('Suggest a skill', 'پیشنهاد مهارت')}</span>
-              </a>
-            </div>
           </div>
-
-        <noscript>
-          <a href={repo}>
-            {t('Browse the full catalog on GitHub', 'مشاهدهٔ فهرست کامل در گیت‌هاب')}
-          </a>
-        </noscript>
-            </div>
+          <ol class="guide-steps">
+            <li>
+              <span class="step-num" aria-hidden="true">
+                1
+              </span>
+              <div>
+                <h3>{t('Find a skill for your task', 'مهارت مناسب را پیدا کنید')}</h3>
+                <p>
+                  {t(
+                    'Search in Persian or English, filter by category, or pick a starter task above.',
+                    'به فارسی یا انگلیسی جست‌وجو کنید، دسته‌بندی را محدود کنید یا از بخش «از اینجا شروع کنید» کمک بگیرید.',
+                  )}
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">
+                2
+              </span>
+              <div>
+                <h3>
+                  {t('Review SKILL.md & permissions', 'فایل SKILL.md و دسترسی‌ها را بررسی کنید')}
+                </h3>
+                <p>
+                  {t(
+                    'Inspect the publisher’s repository, required API keys or MCP servers, and license.',
+                    'پیش از نصب، مخزن سازنده، پیش‌نیازها (مانند کلید API یا سرور MCP) و مجوز آن را ببینید.',
+                  )}
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">
+                3
+              </span>
+              <div>
+                <h3>{t('Install into your agent', 'به عامل هوش مصنوعی اضافه کنید')}</h3>
+                <p>
+                  {t(
+                    'Use the one-line npx skills add command where supported, or copy the skill folder into your agent workspace.',
+                    'برای مهارت‌های دارای CLI دستور نصب را کپی کنید یا پوشهٔ مهارت را در مسیر عامل خود قرار دهید.',
+                  )}
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div class="guide-links">
+            <a
+              href={fa ? repo + '/blob/main/README.fa.md' : repo + '#quick-start'}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="guide" />
+              <span>{t('Quick start guide on GitHub', 'راهنمای شروع سریع در گیت‌هاب')}</span>
+              <Icon name="external" />
+            </a>
+            <a
+              href="https://agentskills.io/specification"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="book" />
+              <span>{t('Agent Skills specification', 'استاندارد Agent Skills')}</span>
+              <Icon name="external" />
+            </a>
           </div>
         </div>
-      </div>
-
-    <section class="guide-strip" aria-labelledby="guide-heading">
-      <div class="guide-inner">
-        <div class="guide-head">
-          <h2 id="guide-heading">
-            {t('How AI agent skills work', 'چطور از مهارت‌های هوش مصنوعی استفاده کنیم؟')}
-          </h2>
-          <p>
-            {t(
-              'Each skill is a lightweight folder centered on a SKILL.md instruction file for Claude Code, Cursor, Codex, and compatible agents.',
-              'هر مهارت یک پوشهٔ سبک با محوریت فایل راهنمای SKILL.md است که در Claude Code، Cursor، Codex و دیگر عامل‌ها قابل استفاده است.',
-            )}
-          </p>
-        </div>
-        <ol class="guide-steps">
-          <li>
-            <span class="step-num" aria-hidden="true">1</span>
-            <div>
-              <h3>{t('Find a skill for your task', 'مهارت مناسب را پیدا کنید')}</h3>
-              <p>
-                {t(
-                  'Search in Persian or English, filter by category, or pick a starter task above.',
-                  'به فارسی یا انگلیسی جست‌وجو کنید، دسته‌بندی را محدود کنید یا از بخش «از اینجا شروع کنید» کمک بگیرید.',
-                )}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num" aria-hidden="true">2</span>
-            <div>
-              <h3>{t('Review SKILL.md & permissions', 'فایل SKILL.md و دسترسی‌ها را بررسی کنید')}</h3>
-              <p>
-                {t(
-                  'Inspect the publisher’s repository, required API keys or MCP servers, and license.',
-                  'پیش از نصب، مخزن سازنده، پیش‌نیازها (مانند کلید API یا سرور MCP) و مجوز آن را ببینید.',
-                )}
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="step-num" aria-hidden="true">3</span>
-            <div>
-              <h3>{t('Install into your agent', 'به عامل هوش مصنوعی اضافه کنید')}</h3>
-              <p>
-                {t(
-                  'Use the one-line npx skills add command where supported, or copy the skill folder into your agent workspace.',
-                  'برای مهارت‌های دارای CLI دستور نصب را کپی کنید یا پوشهٔ مهارت را در مسیر عامل خود قرار دهید.',
-                )}
-              </p>
-            </div>
-          </li>
-        </ol>
-        <div class="guide-links">
-          <a
-            href={fa ? repo + '/blob/main/README.fa.md' : repo + '#quick-start'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="guide" />
-            <span>{t('Quick start guide on GitHub', 'راهنمای شروع سریع در گیت‌هاب')}</span>
-            <Icon name="external" />
-          </a>
-          <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">
-            <Icon name="book" />
-            <span>{t('Agent Skills specification', 'استاندارد Agent Skills')}</span>
-            <Icon name="external" />
-          </a>
-        </div>
-      </div>
-    </section>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -666,11 +685,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
             <span>Skills.sh</span>
             <Icon name="external" />
           </a>
-          <a
-            href={repo + '/blob/main/CONTRIBUTING.md'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={repo + '/blob/main/CONTRIBUTING.md'} target="_blank" rel="noopener noreferrer">
             <span>{t('Contribute', 'مشارکت')}</span>
             <Icon name="external" />
           </a>
@@ -710,8 +725,12 @@ const mcpCount = catalog.skills.filter(isMcp).length;
               <span>{t('All by publisher', 'همهٔ مهارت‌های سازنده')}</span>
             </button>
             <bdi id="version" dir="ltr"></bdi>
-            <span id="detail-cli" class="badge badge-cli" hidden>CLI</span>
-            <span id="detail-mcp" class="badge badge-mcp" hidden>MCP</span>
+            <span id="detail-cli" class="badge badge-cli" hidden>
+              CLI
+            </span>
+            <span id="detail-mcp" class="badge badge-mcp" hidden>
+              MCP
+            </span>
           </div>
           <p id="credit">
             {t('Author', 'نویسنده')} <bdi></bdi>
@@ -803,7 +822,10 @@ const mcpCount = catalog.skills.filter(isMcp).length;
       </article>
     </aside>
 
-    <dialog id="sheet" aria-label={t('Skill details & filters', 'جزئیات و فیلتر مهارت‌ها')}></dialog>
+    <dialog
+      id="sheet"
+      aria-label={t('Skill details & filters', 'جزئیات و فیلتر مهارت‌ها')}
+    ></dialog>
     <div role="status" id="status"></div>
     <script>
       import './app';

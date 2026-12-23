@@ -314,8 +314,18 @@ html[lang='en'] #language {
   inset: 0;
   color: var(--pattern-ink);
   pointer-events: none;
-  mask-image: radial-gradient(ellipse 80% 85% at 50% 35%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.3) 62%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 85% at 50% 35%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.3) 62%, transparent 100%);
+  mask-image: radial-gradient(
+    ellipse 80% 85% at 50% 35%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.3) 62%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 85% at 50% 35%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.3) 62%,
+    transparent 100%
+  );
 }
 
 .hero-inner {

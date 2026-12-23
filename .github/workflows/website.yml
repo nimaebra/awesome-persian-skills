@@ -3,21 +3,21 @@ name: Website
 on:
   pull_request:
     paths:
-      - "README*.md"
-      - "scripts/*.py"
-      - "website/**"
-      - "pnpm-*"
-      - "package.json"
-      - ".github/workflows/website.yml"
+      - 'README*.md'
+      - 'scripts/*.py'
+      - 'website/**'
+      - 'pnpm-*'
+      - 'package.json'
+      - '.github/workflows/website.yml'
   push:
     branches: [main]
     paths:
-      - "README*.md"
-      - "scripts/*.py"
-      - "website/**"
-      - "pnpm-*"
-      - "package.json"
-      - ".github/workflows/website.yml"
+      - 'README*.md'
+      - 'scripts/*.py'
+      - 'website/**'
+      - 'pnpm-*'
+      - 'package.json'
+      - '.github/workflows/website.yml'
   workflow_dispatch:
 
 permissions:

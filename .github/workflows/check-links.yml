@@ -3,14 +3,14 @@ name: Check links
 on:
   pull_request:
     paths:
-      - "README*.md"
-      - "CONTRIBUTING.md"
-      - "LICENSE"
-      - "categories/**"
-      - "scripts/*.py"
-      - ".github/workflows/check-links.yml"
+      - 'README*.md'
+      - 'CONTRIBUTING.md'
+      - 'LICENSE'
+      - 'categories/**'
+      - 'scripts/*.py'
+      - '.github/workflows/check-links.yml'
   schedule:
-    - cron: "17 6 1 * *"
+    - cron: '17 6 1 * *'
   workflow_dispatch:
 
 permissions:

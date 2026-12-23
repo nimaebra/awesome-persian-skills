@@ -37,9 +37,11 @@ for (const language of ['fa', 'en']) {
       // Desktop sidebar group filtering keeps all 11 category links visible and toggles cleanly
       const langGroupBtn = page.locator('.sidebar-slot .group-tab[data-group="lang"]');
       const langGroupCount = skills.filter((s) =>
-        ['writing-and-editing', 'poetry-literature-and-reference', 'translation-dari-and-tajik'].includes(
-          s.category,
-        ),
+        [
+          'writing-and-editing',
+          'poetry-literature-and-reference',
+          'translation-dari-and-tajik',
+        ].includes(s.category),
       ).length;
       await langGroupBtn.click();
       await expect(langGroupBtn).toHaveAttribute('aria-pressed', 'true');

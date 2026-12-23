@@ -210,7 +210,10 @@ function captureVisibleRects(limit = 22) {
   return rects;
 }
 
-function animateLayoutFlip(beforeRects: Map<HTMLElement, DOMRect>, mode: 'view' | 'filter' | 'search') {
+function animateLayoutFlip(
+  beforeRects: Map<HTMLElement, DOMRect>,
+  mode: 'view' | 'filter' | 'search',
+) {
   if (reduceMotion.matches) return;
   const maxVisible = 24;
   let visibleCount = 0;
@@ -278,7 +281,8 @@ function animateLayoutFlip(beforeRects: Map<HTMLElement, DOMRect>, mode: 'view' 
 
 function applyView(view: 'grid' | 'list', persist = true, animate = false) {
   const changed = rows.dataset.view !== view;
-  const beforeRects = animate && changed && !reduceMotion.matches ? captureVisibleRects() : undefined;
+  const beforeRects =
+    animate && changed && !reduceMotion.matches ? captureVisibleRects() : undefined;
   rows.dataset.view = view;
   viewToggleEl.dataset.active = view;
   viewGridBtn.setAttribute('aria-pressed', String(view === 'grid'));
@@ -427,9 +431,7 @@ function renderActiveFilters(
     );
   }
   if (attr) {
-    chips.push(
-      makeFilterChip(attr.toUpperCase(), () => navigate({ attr: '', skill: '' })),
-    );
+    chips.push(makeFilterChip(attr.toUpperCase(), () => navigate({ attr: '', skill: '' })));
   }
   if (q.trim()) {
     chips.push(
@@ -444,7 +446,8 @@ function renderActiveFilters(
     clearAll.type = 'button';
     clearAll.className = 'clear-all-btn';
     clearAll.textContent = t('Clear all', 'پاک کردن همه');
-    clearAll.onclick = () => navigate({ category: '', group: '', owner: '', attr: '', q: '', skill: '' });
+    clearAll.onclick = () =>
+      navigate({ category: '', group: '', owner: '', attr: '', q: '', skill: '' });
     chips.push(clearAll);
     activeFiltersEl.replaceChildren(...chips);
     activeFiltersEl.hidden = false;
@@ -639,7 +642,10 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     const nextOwner = ownerBtn.dataset.owner || '';
     const activeOwner = state.get('owner') || '';
-    navigate({ owner: activeOwner === nextOwner && ownerBtn.classList.contains('owner-btn') ? '' : nextOwner, skill: '' });
+    navigate({
+      owner: activeOwner === nextOwner && ownerBtn.classList.contains('owner-btn') ? '' : nextOwner,
+      skill: '',
+    });
     return;
   }
 
@@ -647,7 +653,11 @@ document.addEventListener('click', (e) => {
   if (groupTab) {
     e.preventDefault();
     const targetGroup = groupTab.dataset.group || '';
-    navigate({ group: state.get('group') === targetGroup ? '' : targetGroup, category: '', skill: '' });
+    navigate({
+      group: state.get('group') === targetGroup ? '' : targetGroup,
+      category: '',
+      skill: '',
+    });
     if (small.matches) get('#filters').focus();
     return;
   }
@@ -731,7 +741,11 @@ document.addEventListener('keydown', (e) => {
   ) {
     const cards = [...rows.querySelectorAll<HTMLAnchorElement>('.card-link')];
     if (!cards.length) return;
-    const currentIndex = cards.findIndex((c) => c === document.activeElement || c.closest('.row') === document.activeElement?.closest('.row'));
+    const currentIndex = cards.findIndex(
+      (c) =>
+        c === document.activeElement ||
+        c.closest('.row') === document.activeElement?.closest('.row'),
+    );
     const forward = e.key === 'ArrowDown' || e.key === 'j';
     if (currentIndex === -1 && (e.key === 'j' || e.key === 'k')) return;
     const nextIndex =

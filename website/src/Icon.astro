@@ -1,5 +1,10 @@
 ---
-interface Props { name: string }
-const {name} = Astro.props;
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
 ---
-<svg aria-hidden="true" class:list={["icon", name]} viewBox="0 0 24 24"><use href={`#i-${name}`} /></svg>
+
+<svg aria-hidden="true" class:list={['icon', name]} viewBox="0 0 24 24">
+  <use href={`#i-${name}`} />
+</svg>

@@ -1,7 +1,7 @@
 name: Suggest a skill
 description: Share a skill with a concrete use for Persian, Dari, Tajik, or an Iranian service.
-title: "[Skill] "
-labels: ["enhancement"]
+title: '[Skill] '
+labels: ['enhancement']
 body:
   - type: markdown
     attributes:
