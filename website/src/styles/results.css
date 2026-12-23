@@ -1,0 +1,341 @@
+/* Grid View */
+#rows[data-view='grid'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.row:hover,
+.row:has(.card-link:focus-visible) {
+  border-color: var(--accent-border);
+  background: var(--surface);
+}
+
+.row[aria-current='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 560;
+  color: var(--ink-muted);
+}
+
+.cat-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding-inline: 7px;
+  border-radius: 6px;
+  font:
+    600 11px 'Geist Variable',
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.02em;
+}
+
+.badge-cli {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.badge-mcp {
+  background: var(--warm-soft);
+  border: 1px solid var(--warm-border);
+  color: var(--warm-ink);
+}
+
+.badge-ver {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 680;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.card-link {
+  display: inline-block;
+  color: inherit;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.row:hover .card-link,
+.row:has(.card-link:focus-visible) .card-link {
+  color: var(--accent-ink);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.row:has(.card-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.summary {
+  color: var(--ink-secondary);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+html[lang='fa'] .summary {
+  line-height: 1.75;
+}
+
+.row-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.owner-btn,
+.quick-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding-inline: 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 540;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.owner-btn .icon,
+.quick-btn .icon {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.owner-btn .owner {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.owner-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.quick-btn {
+  flex: none;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-secondary);
+}
+
+.quick-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.quick-copy.is-copied {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-on-solid);
+}
+
+/* List View */
+#rows[data-view='list'] {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+#rows[data-view='list'] .row {
+  border-width: 0 0 1px 0;
+  border-style: solid;
+  border-color: var(--border);
+  border-radius: 0;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: minmax(152px, 190px) minmax(0, 1fr) auto;
+  grid-template-areas: 'top body footer';
+  align-items: center;
+  gap: 16px;
+}
+
+#rows[data-view='list'] .row:last-child {
+  border-bottom: 0;
+}
+
+#rows[data-view='list'] .row:hover {
+  background: var(--surface-subtle);
+}
+
+#rows[data-view='list'] .row[aria-current='true'] {
+  background: var(--accent-soft);
+}
+
+#rows[data-view='list'] .row-top {
+  grid-area: top;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+#rows[data-view='list'] .row-body {
+  grid-area: body;
+}
+
+#rows[data-view='list'] .summary {
+  -webkit-line-clamp: 1;
+}
+
+#rows[data-view='list'] .row-footer {
+  grid-area: footer;
+  border-top: 0;
+  padding-top: 0;
+  justify-content: flex-end;
+}
+
+/* Empty State */
+#empty {
+  text-align: center;
+  padding: 64px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#empty .empty {
+  width: 36px;
+  height: 36px;
+  color: var(--ink-muted);
+}
+
+#empty h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#empty-hint {
+  color: var(--ink-secondary);
+  max-width: 48ch;
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.primary,
+.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding-inline: 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-on-solid);
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+  color: var(--accent-on-solid);
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.secondary-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
