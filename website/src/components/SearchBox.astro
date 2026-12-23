@@ -1,0 +1,30 @@
+---
+import Icon from '../Icon.astro';
+import { translator, type LanguageProps as Props } from '../locale';
+
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const t = translator(lang);
+---
+
+<div class="search-box" role="search">
+  <Icon name="search" />
+  <input
+    id="query"
+    type="search"
+    dir={fa ? 'rtl' : 'ltr'}
+    autocomplete="off"
+    spellcheck="false"
+    aria-label={t('Search skills', 'جست‌وجوی مهارت‌ها')}
+    placeholder={t(
+      'Search skills, publishers, tasks, or categories…',
+      'جست‌وجوی مهارت، سازنده، موضوع یا دسته‌بندی…',
+    )}
+  />
+  <kbd class="shortcut" title={t('Press / to focus search', 'کلید / برای جست‌وجو')}>
+    /
+  </kbd>
+  <button id="clear" type="button" hidden aria-label={t('Clear search', 'پاک کردن جست‌وجو')}>
+    <Icon name="close" />
+  </button>
+</div>

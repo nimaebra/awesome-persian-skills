@@ -4,6 +4,8 @@ We welcome suggestions, corrections and pull requests in Persian or English.
 
 [Suggest a skill](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=suggest-skill.yml) · [Report a stale entry](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=report-stale-entry.yml) · [راهنمای فارسی](README.fa.md)
 
+For a catalog change, use Python 3 and follow the steps below. For website or tooling work, start with the [development guide](docs/development.md) and [architecture overview](docs/architecture.md).
+
 ## Choose a skill
 
 - Open the original publisher’s public `SKILL.md`. Check the published name, the instructions and any scripts or references essential to the task.
@@ -58,4 +60,19 @@ Restart the development server after editing Markdown. To check a production bui
 
 To translate an entry, run `pnpm catalog` at the repository root. Each translation warning includes a key and a fingerprint. Review the current English description and update the matching entry in [summaries.fa.json](website/summaries.fa.json) with the new Persian `text` and `hash`. Preserve dependencies, limitations and author credits. Leave version numbers and install figures to the exporter. Until a translation is ready, the site labels and shows the English description. The generated JSON is ignored by Git.
 
-The Website workflow checks pull requests and publishes successful builds from main to GitHub Pages. Fonts are served locally. [Geist](https://github.com/vercel/geist-font) and [Vazirmatn](https://github.com/rastikerdar/vazirmatn) use the SIL Open Font License. Icons come from [Lucide](https://lucide.dev/license).
+The PR workflow checks site changes. The Website workflow publishes successful builds from main to GitHub Pages. Fonts are served locally. [Geist](https://github.com/vercel/geist-font) and [Vazirmatn](https://github.com/rastikerdar/vazirmatn) use the SIL Open Font License. Icons come from [Lucide](https://lucide.dev/license).
+
+## Open a pull request
+
+Start a short-lived branch from current `main`. For branches in this repository, use a prefix that matches the work.
+
+| Work | Example |
+| --- | --- |
+| Catalog or documentation | `catalog/add-skill`, `docs/setup` |
+| Feature, fix or refactor | `feat/search`, `fix/rtl`, `refactor/filters` |
+| Maintenance or CI | `chore/update-tools`, `ci/check-links` |
+| Automated changes | `codex/review-skill`, `dependabot/npm_and_yarn/example` |
+
+Fork branches can use any name. Give every PR a Conventional Commit title such as `docs(catalog): add a Persian writing skill` or `fix(website): restore search focus`. Use the title for the squash commit.
+
+Installing the workspace activates Husky. It fixes supported staged files, checks commit messages and runs relevant checks before pushing. If you skip the workspace setup for catalog work, CI still validates your PR title and changes. Resolve review threads and wait for checks before merging.
