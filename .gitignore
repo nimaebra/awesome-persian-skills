@@ -1,5 +1,5 @@
 __pycache__/
-website/node_modules/
+node_modules/
 website/.astro/
 website/dist/
 website/src/catalog.json

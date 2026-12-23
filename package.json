@@ -1,0 +1,14 @@
+{
+  "name": "awesome-persian-skills-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.29.1",
+  "scripts": {
+    "catalog": "pnpm --filter ./website run catalog",
+    "dev": "pnpm --filter ./website run dev",
+    "check": "pnpm --filter ./website run check",
+    "build": "pnpm --filter ./website run build",
+    "preview": "pnpm --filter ./website run preview",
+    "test:e2e": "pnpm --filter ./website run test"
+  }
+}

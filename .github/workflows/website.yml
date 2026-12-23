@@ -6,6 +6,8 @@ on:
       - "README*.md"
       - "scripts/*.py"
       - "website/**"
+      - "pnpm-*"
+      - "package.json"
       - ".github/workflows/website.yml"
   push:
     branches: [main]
@@ -13,6 +15,8 @@ on:
       - "README*.md"
       - "scripts/*.py"
       - "website/**"
+      - "pnpm-*"
+      - "package.json"
       - ".github/workflows/website.yml"
   workflow_dispatch:
 
@@ -23,28 +27,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    defaults:
-      run:
-        working-directory: website
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
       - name: Check catalog
         working-directory: .
         run: |
           python3 scripts/check_catalog.py
           python3 -m unittest discover -s scripts
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - run: pnpm --filter ./website exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

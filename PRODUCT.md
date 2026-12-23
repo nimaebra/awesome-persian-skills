@@ -29,7 +29,7 @@ Persian-first, RTL-native, zero-bloat static catalog spanning Iran, Afghanistan 
 - Static Astro + lightweight vanilla TypeScript with zero heavy client runtime frameworks, deployed at `/awesome-persian-skills/` (`/` for Persian RTL, `/en/` for English LTR).
 - Catalog data is generated strictly from `README.md`, `README.fa.md`, and `website/summaries.fa.json` via `scripts/export_catalog.py`.
 - Never fabricate CLI install commands: only display `npx skills add <owner>/<repository> --skill <name>` when `skill.install === true` in `catalog.json`.
-- Must pass `scripts/check_catalog.py`, Python unit tests, `npm run check`, `npm run build`, and Playwright + `@axe-core/playwright` accessibility checks.
+- Must pass `scripts/check_catalog.py`, Python unit tests, `pnpm check`, `pnpm build`, and Playwright + `@axe-core/playwright` accessibility checks.
 
 ## Brand Commitments
 
