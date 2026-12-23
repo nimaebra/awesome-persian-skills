@@ -9,6 +9,21 @@
     "check": "pnpm --filter ./website run check",
     "build": "pnpm --filter ./website run build",
     "preview": "pnpm --filter ./website run preview",
-    "test:e2e": "pnpm --filter ./website run test"
+    "test:e2e": "pnpm --filter ./website run test",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "pnpm lint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

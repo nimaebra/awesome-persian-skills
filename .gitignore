@@ -5,3 +5,4 @@ website/dist/
 website/src/catalog.json
 website/test-results/
 website/playwright-report/
+.pnpm-store/

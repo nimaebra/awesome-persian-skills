@@ -621,7 +621,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     const skill = byId.get(copyBtn.dataset.copyId || '');
     if (!skill) return;
-    copy(cliCommand(skill));
+    void copy(cliCommand(skill));
     copyBtn.classList.add('is-copied');
     const span = copyBtn.querySelector('span');
     const prev = span?.textContent || '';
