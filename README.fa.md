@@ -8,6 +8,8 @@
 
 **[پیشنهاد مهارت](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=suggest-skill.yml)** · [گزارش اشکال](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=report-stale-entry.yml) · [راهنمای مشارکت](CONTRIBUTING.md)
 
+برای ویرایش فهرست، پایتون ۳ کافی است. برای تغییر وب‌سایت، [راهنمای راه‌اندازی](docs/development.md) و [توضیح ساختار پروژه](docs/architecture.md) را بخوانید.
+
 ## چه کاری می‌خواهید انجام دهید؟
 
 ### زبان و ادبیات

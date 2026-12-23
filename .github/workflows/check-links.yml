@@ -36,4 +36,6 @@ jobs:
             'CONTRIBUTING.md'
             'PRODUCT.md'
             'DESIGN.md'
+            'AGENTS.md'
+            'docs/**/*.md'
           jobSummary: true
