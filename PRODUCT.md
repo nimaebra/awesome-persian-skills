@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-A fast, curated, bilingual (`fa` RTL / `en` LTR) static directory for discovering, evaluating, and installing 176 AI agent skills for Persian, Afghan Dari, and Tajik across 11 categories (5 groups) from 102 publishers, backed by the validated CC0 1.0 repository catalog.
+The [catalog](README.md#browse-by-category) powers a static directory where readers can find, evaluate and install AI agent skills for Persian, Afghan Dari and Tajik. The website supports Persian (RTL) and English (LTR).
 
 ## Positioning
 
@@ -39,7 +39,7 @@ Persian-first, RTL-native, zero-bloat static catalog spanning Iran, Afghanistan 
 
 ## Evidence on Hand
 
-- Validated catalog data: `website/src/catalog.json` (176 skills, 11 categories, 5 groups, 6 starter tasks, 102 unique publishers; 5 CLI-installable skills; 23 MCP-related skills).
+- Run `pnpm catalog` to generate `website/src/catalog.json` and see current totals. See the [data flow](docs/architecture.md) for sources and translation handling.
 - Source Markdown catalog: `README.md` and `README.fa.md`.
 - Brand mark: `website/public/mark.svg`.
 

@@ -15,7 +15,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "node scripts/prepare.mjs",
-    "test:tooling": "node --test scripts/*.test.mjs"
+    "test:tooling": "node --test scripts/*.test.mjs",
+    "test:unit": "node --test website/unit/*.test.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

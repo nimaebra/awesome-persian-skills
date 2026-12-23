@@ -7,6 +7,20 @@ const { categories, skills, starters } = catalog;
 for (const language of ['fa', 'en']) {
   const path = language === 'fa' ? './' : './en/';
 
+  test(language + ' restores search and keyboard focus after browser Back', async ({ page }) => {
+    await page.goto(path);
+    await page.locator('#query').fill('نيم فاصله');
+    const card = page.locator('.card-link').filter({ hasText: 'persian-writing' }).first();
+    await card.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#skill-name')).toBeFocused();
+    await expect(page).toHaveURL(/skill=/);
+    await page.goBack();
+    await expect(page.locator('#query')).toHaveValue('نيم فاصله');
+    await expect(card).toBeFocused();
+    await expect(page).not.toHaveURL(/skill=/);
+  });
+
   test(
     language + ' catalog matches every category and has no accessibility violations',
     async ({ page }) => {
@@ -129,13 +143,6 @@ test('search, distinct identities, switches, deep links and reset', async ({ pag
   expect(page.url()).not.toEqual(url);
   await expect(page.locator('#source')).not.toHaveAttribute('href', first!);
 
-  // Close drawer before clicking topbar language switch
-  await page.locator('#close').click();
-  await rows.last().locator('.card-link').click();
-  await page.locator('#close').click();
-  await rows.last().locator('.card-link').click();
-  // Navigate directly via URL or close drawer first, then switch language with deep-link preserved?
-  // Note: when drawer is open, user closes drawer or uses direct link; verify language link preserves state on main page
   await page.locator('#close').click();
   await page.locator('#language').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

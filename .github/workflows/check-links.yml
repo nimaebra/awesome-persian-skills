@@ -1,14 +1,7 @@
 name: Check links
 
 on:
-  pull_request:
-    paths:
-      - 'README*.md'
-      - 'CONTRIBUTING.md'
-      - 'LICENSE'
-      - 'categories/**'
-      - 'scripts/*.py'
-      - '.github/workflows/check-links.yml'
+  workflow_call:
   schedule:
     - cron: '17 6 1 * *'
   workflow_dispatch:
@@ -27,6 +20,7 @@ jobs:
           persist-credentials: false
 
       - name: Check catalog structure
+        if: github.event_name != 'pull_request'
         run: |
           python3 scripts/check_catalog.py
           python3 -m unittest discover -s scripts
@@ -40,4 +34,8 @@ jobs:
             'README*.md'
             'categories/*/README.md'
             'CONTRIBUTING.md'
+            'PRODUCT.md'
+            'DESIGN.md'
+            'AGENTS.md'
+            'docs/**/*.md'
           jobSummary: true

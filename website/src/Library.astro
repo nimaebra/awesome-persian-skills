@@ -1,4 +1,8 @@
 ---
+import SkillPanel from './components/SkillPanel.astro';
+import CatalogResults from './components/CatalogResults.astro';
+import SearchBox from './components/SearchBox.astro';
+import { groupSlugs, isMcp } from './search';
 import { icons } from './icons';
 import Icon from './Icon.astro';
 import catalog from './catalog.json';
@@ -6,16 +10,14 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/vazirmatn';
 import './style.css';
 
-interface Props {
-  lang: 'fa' | 'en';
-}
+import { repo, short, translator, type LanguageProps as Props } from './locale';
 
 const { lang } = Astro.props;
 const fa = lang === 'fa';
-const t = (en: string, persian: string) => (fa ? persian : en);
+const t = translator(lang);
 const num = (n: number) => n.toLocaleString(lang);
 const base = import.meta.env.BASE_URL;
-const repo = 'https://github.com/nimaebra/awesome-persian-skills';
+
 const title = t('Awesome Persian Skills', 'کتابخانهٔ مهارت‌های فارسی');
 const all = t('All skills', 'همهٔ مهارت‌ها');
 const caption = t(
@@ -37,30 +39,7 @@ const starters = catalog.starters.map(({ task, id }) => {
   return { ...skill, task: t(task, tasks[skill.name] ?? task) };
 });
 
-const short: Record<string, string> = {
-  'writing-and-editing': 'Writing & editing',
-  'poetry-literature-and-reference': 'Poetry & literature',
-  'translation-dari-and-tajik': 'Translation, Dari & Tajik',
-  'documents-markdown-and-publishing': 'Documents & publishing',
-  'education-and-learning': 'Education & learning',
-  'rtl-interfaces-and-typography': 'RTL & typography',
-  'localization-and-regional-formats': 'Localization',
-  'text-processing-and-ai-evaluation': 'Text & AI eval',
-  'speech-subtitles-and-media': 'Speech & media',
-  'iranian-services-and-discovery': 'Iranian services',
-  'iranian-apis-and-integrations': 'APIs & integrations',
-};
-
-const groupSlugs: Record<string, string> = {
-  'Language and literature': 'lang',
-  'Documents and education': 'docs',
-  'Development and localization': 'dev',
-  'Speech and media': 'media',
-  'Iranian ecosystem': 'iran',
-};
-
 const groupKey = fa ? 'groupFa' : 'groupEn';
-const catMap = new Map(catalog.categories.map((c) => [c.key, c]));
 
 const groups = Array.from(
   catalog.categories
@@ -76,8 +55,6 @@ const groups = Array.from(
 
 const uniqueOwners = new Set(catalog.skills.map((s) => s.owner)).size;
 const cliCount = catalog.skills.filter((s) => s.install).length;
-const isMcp = (s: (typeof catalog.skills)[number]) =>
-  /mcp/i.test(`${s.en} ${s.repository} ${s.name}`);
 const mcpCount = catalog.skills.filter(isMcp).length;
 ---
 
@@ -129,32 +106,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
           <img src={base + 'mark.svg'} width="30" height="30" alt="" />
           <span>{title}</span>
         </a>
-        <div class="search-box" role="search">
-          <Icon name="search" />
-          <input
-            id="query"
-            type="search"
-            dir={fa ? 'rtl' : 'ltr'}
-            autocomplete="off"
-            spellcheck="false"
-            aria-label={t('Search skills', 'جست‌وجوی مهارت‌ها')}
-            placeholder={t(
-              'Search skills, publishers, tasks, or categories…',
-              'جست‌وجوی مهارت، سازنده، موضوع یا دسته‌بندی…',
-            )}
-          />
-          <kbd class="shortcut" title={t('Press / to focus search', 'کلید / برای جست‌وجو')}>
-            /
-          </kbd>
-          <button
-            id="clear"
-            type="button"
-            hidden
-            aria-label={t('Clear search', 'پاک کردن جست‌وجو')}
-          >
-            <Icon name="close" />
-          </button>
-        </div>
+        <SearchBox lang={lang} />
         <div class="tools">
           <a
             class="suggest-link"
@@ -460,124 +412,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
               <div id="active-filters" class="active-filters" hidden></div>
             </div>
 
-            <div id="results">
-              <div id="rows" data-view="grid">
-                {catalog.skills.slice(0, 18).map((s) => {
-                  const cat = catMap.get(s.category)!;
-                  const slug = groupSlugs[cat.groupEn] || 'other';
-                  const mcp = isMcp(s);
-                  const catLabel = (!fa && short[cat.key]) || cat[lang];
-                  return (
-                    <article
-                      class="row"
-                      data-id={s.id}
-                      data-category={s.category}
-                      data-group={slug}
-                    >
-                      <div class="row-top">
-                        <span class="cat-badge" data-group={slug}>
-                          <span class="cat-dot" aria-hidden="true" />
-                          <span class="cat-name">{catLabel}</span>
-                        </span>
-                        <div class="row-badges">
-                          <span class="badge badge-cli" hidden={!s.install}>
-                            CLI
-                          </span>
-                          <span class="badge badge-mcp" hidden={!mcp}>
-                            MCP
-                          </span>
-                          <bdi class="badge badge-ver" dir="ltr" hidden={!s.version}>
-                            {s.version}
-                          </bdi>
-                        </div>
-                      </div>
-
-                      <div class="row-body">
-                        <h3 class="row-title">
-                          <a class="card-link" data-id={s.id} href={'?skill=' + s.id}>
-                            <bdi class="name" dir="ltr">
-                              {s.name}
-                            </bdi>
-                          </a>
-                        </h3>
-                        <p class="summary" dir="auto">
-                          {s[lang] || s.en}
-                        </p>
-                      </div>
-
-                      <div class="row-footer">
-                        <button
-                          type="button"
-                          class="owner-btn"
-                          data-owner={s.owner}
-                          title={t(
-                            'Show all skills by this publisher',
-                            'نمایش همهٔ مهارت‌های این سازنده',
-                          )}
-                        >
-                          <Icon name="user" />
-                          <bdi class="owner" dir="ltr">
-                            {s.owner}
-                          </bdi>
-                        </button>
-                        <div class="quick-slot">
-                          <button
-                            type="button"
-                            class="quick-btn quick-copy"
-                            data-copy-id={s.id}
-                            hidden={!s.install}
-                          >
-                            <Icon name="copy" />
-                            <span>{t('Copy CLI', 'کپی دستور')}</span>
-                          </button>
-                          <a
-                            class="quick-btn quick-source"
-                            href={s.source}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            hidden={s.install}
-                          >
-                            <span>SKILL.md</span>
-                            <Icon name="arrowUpRight" />
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div id="empty" hidden>
-                <Icon name="empty" />
-                <h2>{t('No matching skills', 'مهارتی پیدا نشد')}</h2>
-                <p id="empty-hint">
-                  {t(
-                    'Try another search term or clear active filters.',
-                    'عبارت دیگری جست‌وجو کنید یا فیلترهای فعال را پاک کنید.',
-                  )}
-                </p>
-                <div class="empty-actions">
-                  <button type="button" class="primary" id="reset">
-                    {t('Clear filters', 'پاک کردن فیلترها')}
-                  </button>
-                  <a
-                    class="secondary-btn"
-                    href={repo + '/issues/new?template=suggest-skill.yml'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="plus" />
-                    <span>{t('Suggest a skill', 'پیشنهاد مهارت')}</span>
-                  </a>
-                </div>
-              </div>
-
-              <noscript>
-                <a href={repo}>
-                  {t('Browse the full catalog on GitHub', 'مشاهدهٔ فهرست کامل در گیت‌هاب')}
-                </a>
-              </noscript>
-            </div>
+            <CatalogResults lang={lang} />
           </div>
         </div>
       </div>
@@ -701,127 +536,7 @@ const mcpCount = catalog.skills.filter(isMcp).length;
       </div>
     </footer>
 
-    <aside id="panel" hidden aria-label={t('Skill guide', 'راهنمای مهارت')}>
-      <article id="details" class="drawer-content">
-        <div class="drawer-header">
-          <a id="category-link" data-filter=""></a>
-          <div class="actions">
-            <button type="button" id="copy-link">
-              <Icon name="link" />
-              <span>{t('Copy link', 'کپی پیوند')}</span>
-            </button>
-            <button type="button" id="close" aria-label={t('Close details', 'بستن جزئیات')}>
-              <Icon name="close" />
-            </button>
-          </div>
-        </div>
-
-        <div class="drawer-identity">
-          <h2 tabindex="-1" dir="ltr" id="skill-name"></h2>
-          <div class="meta">
-            <a id="publisher" dir="ltr" target="_blank" rel="noopener noreferrer"></a>
-            <button type="button" id="filter-by-owner" class="owner-filter-btn">
-              <Icon name="filter" />
-              <span>{t('All by publisher', 'همهٔ مهارت‌های سازنده')}</span>
-            </button>
-            <bdi id="version" dir="ltr"></bdi>
-            <span id="detail-cli" class="badge badge-cli" hidden>
-              CLI
-            </span>
-            <span id="detail-mcp" class="badge badge-mcp" hidden>
-              MCP
-            </span>
-          </div>
-          <p id="credit">
-            {t('Author', 'نویسنده')} <bdi></bdi>
-          </p>
-        </div>
-
-        <p id="description"></p>
-        <div id="references"></div>
-
-        <section class="drawer-section">
-          <h3>{t('Getting started', 'راهنمای استفاده')}</h3>
-          <p id="setup">
-            {t(
-              'Check the publisher’s setup instructions and permissions. Install the complete skill folder.',
-              'پیش از نصب پوشهٔ کامل مهارت، راهنمای سازنده و دسترسی‌های لازم را بررسی کنید.',
-            )}
-          </p>
-          <div id="install">
-            <code dir="ltr"></code>
-            <button type="button" id="copy-command">
-              <Icon name="copy" />
-              <span>{t('Copy command', 'کپی دستور نصب')}</span>
-            </button>
-          </div>
-          <div class="drawer-ctas">
-            <a id="source" class="primary" target="_blank" rel="noopener noreferrer">
-              <Icon name="book" />
-              <span>{t('View SKILL.md', 'مشاهدهٔ فایل مهارت')}</span>
-              <Icon name="external" />
-            </a>
-            <a id="repo" target="_blank" rel="noopener noreferrer">
-              <span>{t('Open repository', 'مخزن سازنده')}</span>
-              <Icon name="external" />
-            </a>
-          </div>
-
-          <details class="how-drawer">
-            <summary>
-              <Icon name="guide" />
-              <span>{t('How do I use a skill?', 'چطور از یک مهارت استفاده کنم؟')}</span>
-              <Icon name="down" />
-            </summary>
-            <ol class="how-steps">
-              <li>
-                {t(
-                  'Open SKILL.md to read the instructions, inputs, and required permissions.',
-                  'فایل SKILL.md را باز کنید و دستورالعمل، پیش‌نیازها و دسترسی‌ها را بخوانید.',
-                )}
-              </li>
-              <li>
-                {t(
-                  'Install with npx skills add (if shown above) or place the complete skill folder inside your agent’s skills directory.',
-                  'در صورت وجود دستور CLI آن را اجرا کنید یا پوشهٔ کامل مهارت را در مسیر مهارت‌های عامل خود بگذارید.',
-                )}
-              </li>
-              <li>
-                {t(
-                  'Invoke the skill on a small sample task first to verify output quality.',
-                  'ابتدا مهارت را روی یک نمونهٔ کوچک امتحان کنید تا خروجی آن را بسنجید.',
-                )}
-              </li>
-            </ol>
-            <a
-              class="how-more"
-              href={fa ? repo + '/blob/main/README.fa.md' : repo + '#quick-start'}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{t('Read full quick start', 'مطالعهٔ راهنمای کامل در گیت‌هاب')}</span>
-              <Icon name="external" />
-            </a>
-          </details>
-        </section>
-
-        <section class="drawer-section">
-          <h3>{t('Related skills', 'مهارت‌های مرتبط')}</h3>
-          <div id="related"></div>
-        </section>
-
-        <a
-          id="report"
-          href={repo + '/issues/new?template=report-stale-entry.yml'}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icon name="flag" />
-          <span>{t('Report an issue', 'گزارش اشکال')}</span>
-        </a>
-      </article>
-    </aside>
-
+    <SkillPanel lang={lang} />
     <dialog
       id="sheet"
       aria-label={t('Skill details & filters', 'جزئیات و فیلتر مهارت‌ها')}

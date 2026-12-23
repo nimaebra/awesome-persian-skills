@@ -28,3 +28,29 @@ test('combine outgoing refs, ignore deletions and fail safe on missing history',
     { catalog: true, website: true },
   );
 });
+
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+test('branch names apply only to the same repository', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'pr-policy-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const event = join(dir, 'event.json'),
+    output = join(dir, 'output');
+  function run(ref, id) {
+    const base = { repo: { id: 1 }, sha: 'HEAD' };
+    writeFileSync(
+      event,
+      JSON.stringify({ pull_request: { base, head: { ref, repo: { id }, sha: 'HEAD' } } }),
+    );
+    return spawnSync(process.execPath, ['scripts/pr-policy.mjs'], {
+      env: { ...process.env, GITHUB_EVENT_PATH: event, GITHUB_OUTPUT: output },
+    });
+  }
+  assert.equal(run('patch-1', 1).status, 1);
+  assert.equal(run('patch-1', 2).status, 0);
+  assert.equal(run('codex/add-skill', 1).status, 0);
+  assert.match(readFileSync(output, 'utf8'), /catalog=false\nwebsite=false/);
+});
