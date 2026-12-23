@@ -4,7 +4,9 @@
 
 A bilingual (`fa` RTL / `en` LTR) full-page AI agent skills directory inspired by Iranian architectural stone and turquoise tilework (*firoozeh*), paired with developer-grade precision and zero visual bloat.
 
-- **Light Mode (Default)**: Warm stone canvas (`#FAF8F5`) and crisp paper cards (`#FFFFFF`) with warm limestone borders (`#E5DFD5`) and deep Isfahan turquoise accents (`#0B6E68`).
+The site uses the saved theme when available and otherwise follows the system preference. [Base styles](website/src/styles/base.css) define the tokens. [Responsive rules](website/src/styles/responsive.css) load last.
+
+- **Light Mode**: Warm stone canvas (`#FAF8F5`) and crisp paper cards (`#FFFFFF`) with warm limestone borders (`#E5DFD5`) and deep Isfahan turquoise accents (`#0B6E68`).
 - **Dark Mode**: Deep obsidian slate (`#111315`) and dark surface cards (`#181B1F`) with luminous turquoise accents (`#2DD4BF`) and warm amber MCP badges (`#F5B856`).
 - **Architectural Motif**: Mathematical 8-fold Isfahan Girih hairline SVG lattice (`#girih` pattern) at subtle opacity behind the compact search-first hero, fading cleanly into the surface.
 
