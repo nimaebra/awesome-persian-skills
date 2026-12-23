@@ -1,7 +1,8 @@
 __pycache__/
-website/node_modules/
+node_modules/
 website/.astro/
 website/dist/
 website/src/catalog.json
 website/test-results/
 website/playwright-report/
+.pnpm-store/

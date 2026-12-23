@@ -1,0 +1,9 @@
+*.md
+pnpm-lock.yaml
+website/summaries.fa.json
+website/src/catalog.json
+website/public/
+**/.astro/
+**/dist/
+**/test-results/
+**/playwright-report/
