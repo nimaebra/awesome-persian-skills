@@ -1,0 +1,25 @@
+name: Website or developer tooling
+description: Report a site problem or suggest a development workflow improvement.
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Website
+        - Developer tools and CI
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what did you expect?
+      description: Include a page or command and steps to reproduce. Persian and English are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant browser, language, viewport or tool versions. Remove secrets from logs and screenshots.

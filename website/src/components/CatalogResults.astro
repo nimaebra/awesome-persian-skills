@@ -1,0 +1,119 @@
+---
+import Icon from '../Icon.astro';
+import { repo, short, translator, type LanguageProps as Props } from '../locale';
+import catalog from '../catalog.json';
+import { groupSlugs, isMcp } from '../search';
+const catMap = new Map(catalog.categories.map((c) => [c.key, c]));
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const t = translator(lang);
+---
+
+<div id="results">
+  <div id="rows" data-view="grid">
+    {catalog.skills.slice(0, 18).map((s) => {
+      const cat = catMap.get(s.category)!;
+      const slug = groupSlugs[cat.groupEn] || 'other';
+      const mcp = isMcp(s);
+      const catLabel = (!fa && short[cat.key]) || cat[lang];
+      return (
+        <article class="row" data-id={s.id} data-category={s.category} data-group={slug}>
+          <div class="row-top">
+            <span class="cat-badge" data-group={slug}>
+              <span class="cat-dot" aria-hidden="true" />
+              <span class="cat-name">{catLabel}</span>
+            </span>
+            <div class="row-badges">
+              <span class="badge badge-cli" hidden={!s.install}>
+                CLI
+              </span>
+              <span class="badge badge-mcp" hidden={!mcp}>
+                MCP
+              </span>
+              <bdi class="badge badge-ver" dir="ltr" hidden={!s.version}>
+                {s.version}
+              </bdi>
+            </div>
+          </div>
+
+          <div class="row-body">
+            <h3 class="row-title">
+              <a class="card-link" data-id={s.id} href={'?skill=' + s.id}>
+                <bdi class="name" dir="ltr">
+                  {s.name}
+                </bdi>
+              </a>
+            </h3>
+            <p class="summary" dir="auto">
+              {s[lang] || s.en}
+            </p>
+          </div>
+
+          <div class="row-footer">
+            <button
+              type="button"
+              class="owner-btn"
+              data-owner={s.owner}
+              title={t('Show all skills by this publisher', 'نمایش همهٔ مهارت‌های این سازنده')}
+            >
+              <Icon name="user" />
+              <bdi class="owner" dir="ltr">
+                {s.owner}
+              </bdi>
+            </button>
+            <div class="quick-slot">
+              <button
+                type="button"
+                class="quick-btn quick-copy"
+                data-copy-id={s.id}
+                hidden={!s.install}
+              >
+                <Icon name="copy" />
+                <span>{t('Copy CLI', 'کپی دستور')}</span>
+              </button>
+              <a
+                class="quick-btn quick-source"
+                href={s.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden={s.install}
+              >
+                <span>SKILL.md</span>
+                <Icon name="arrowUpRight" />
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div id="empty" hidden>
+    <Icon name="empty" />
+    <h2>{t('No matching skills', 'مهارتی پیدا نشد')}</h2>
+    <p id="empty-hint">
+      {t(
+        'Try another search term or clear active filters.',
+        'عبارت دیگری جست‌وجو کنید یا فیلترهای فعال را پاک کنید.',
+      )}
+    </p>
+    <div class="empty-actions">
+      <button type="button" class="primary" id="reset">
+        {t('Clear filters', 'پاک کردن فیلترها')}
+      </button>
+      <a
+        class="secondary-btn"
+        href={repo + '/issues/new?template=suggest-skill.yml'}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="plus" />
+        <span>{t('Suggest a skill', 'پیشنهاد مهارت')}</span>
+      </a>
+    </div>
+  </div>
+
+  <noscript>
+    <a href={repo}>{t('Browse the full catalog on GitHub', 'مشاهدهٔ فهرست کامل در گیت‌هاب')}</a>
+  </noscript>
+</div>
