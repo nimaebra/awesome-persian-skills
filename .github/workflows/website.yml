@@ -1,14 +1,6 @@
 name: Website
 
 on:
-  pull_request:
-    paths:
-      - 'README*.md'
-      - 'scripts/*.py'
-      - 'website/**'
-      - 'pnpm-*'
-      - 'package.json'
-      - '.github/workflows/website.yml'
   push:
     branches: [main]
     paths:
@@ -43,12 +35,7 @@ jobs:
           python3 scripts/check_catalog.py
           python3 -m unittest discover -s scripts
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm lint
-      - run: pnpm format:check
-      - run: pnpm build
-      - run: pnpm --filter ./website exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
+      - uses: ./.github/actions/website
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

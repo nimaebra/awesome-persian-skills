@@ -18,9 +18,13 @@ export function classify(paths) {
 }
 
 export function changed(base, head) {
-  return execFileSync('git', ['diff', '--no-renames', '--name-only', '-z', base, head, '--'], {
-    encoding: 'utf8',
-  })
+  return execFileSync(
+    'git',
+    ['diff', '--no-renames', '--name-only', '-z', base, ...(head ? [head] : []), '--'],
+    {
+      encoding: 'utf8',
+    },
+  )
     .split('\0')
     .filter(Boolean);
 }

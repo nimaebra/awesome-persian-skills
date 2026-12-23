@@ -1,0 +1,17 @@
+name: Verify website
+description: Check and build both languages and exercise the production preview
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: pnpm check
+    - shell: bash
+      run: pnpm lint
+    - shell: bash
+      run: pnpm format:check
+    - shell: bash
+      run: pnpm build
+    - shell: bash
+      run: pnpm --filter ./website exec playwright install --with-deps chromium
+    - shell: bash
+      run: pnpm test:e2e

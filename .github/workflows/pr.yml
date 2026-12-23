@@ -1,0 +1,65 @@
+name: Pull request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-quality-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint --config commitlint.pr.mjs
+      - run: pnpm test:tooling
+      - run: pnpm format:check
+      - name: Check branch and select tests
+        id: changes
+        run: node scripts/pr-policy.mjs
+      - name: Validate catalog
+        if: steps.changes.outputs.catalog == 'true'
+        run: |
+          python3 -B scripts/check_catalog.py
+          python3 -B -m unittest discover -s scripts
+      - uses: ./.github/actions/website
+        if: steps.changes.outputs.website == 'true'
+      - name: Confirm change selection
+        env:
+          SITE: ${{ steps.changes.outputs.website }}
+          CATALOG: ${{ steps.changes.outputs.catalog }}
+        run: |
+          [[ "$SITE" =~ ^(true|false)$ && "$CATALOG" =~ ^(true|false)$ ]]
+
+  links:
+    uses: ./.github/workflows/check-links.yml
+
+  quality:
+    name: PR quality
+    if: always()
+    needs: [verify, links]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all applicable checks
+        env:
+          VERIFY: ${{ needs.verify.result }}
+          LINKS: ${{ needs.links.result }}
+        run: test "$VERIFY" = success && test "$LINKS" = success
