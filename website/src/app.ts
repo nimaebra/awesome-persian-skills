@@ -1,3 +1,5 @@
+import { normalize, filterSkills, groupSlugs, isMcp } from './search';
+import { catalogUrl } from './navigation';
 import { categories, skills } from './catalog.json';
 
 type Skill = (typeof skills)[number];
@@ -9,15 +11,6 @@ const lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
 const fa = lang === 'fa';
 const t = (en: string, persian: string) => (fa ? persian : en);
 
-const groupSlugs: Record<string, string> = {
-  'Language and literature': 'lang',
-  'Documents and education': 'docs',
-  'Development and localization': 'dev',
-  'Speech and media': 'media',
-  'Iranian ecosystem': 'iran',
-};
-
-const isMcp = (s: Skill) => /mcp/i.test(`${s.en} ${s.repository} ${s.name}`);
 const cliCommand = (s: Skill) => `npx skills add ${s.owner}/${s.repository} --skill ${s.name}`;
 const cleanHint = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
@@ -69,17 +62,6 @@ let trigger: HTMLElement | null = null;
 let navOpen = false;
 let copyFeedbackTimer: number | undefined;
 let toastTimer: number | undefined;
-
-function normalize(text: string) {
-  return text
-    .toLowerCase()
-    .normalize('NFKC')
-    .replace(/[يى]/g, 'ی')
-    .replace(/ك/g, 'ک')
-    .replace(/[\u064b-\u065f\u0670\u0640\u200c\u200d]/g, '')
-    .replace(/[۰-۹٠-٩]/g, (d) => String(d.charCodeAt(0) % 16))
-    .replace(/[\s_-]+/g, '');
-}
 
 function showSummary(caption: HTMLElement, skill: Skill) {
   caption.textContent = skill[lang];
@@ -149,16 +131,8 @@ const index = skills.map((skill, i) => {
   return { skill, row, text, group: slug, mcp };
 });
 
-function url(params: URLSearchParams) {
-  const query = params.toString().replaceAll('%2F', '/');
-  return location.pathname + (query ? '?' + query : '');
-}
-
-function withSkill(id: string) {
-  const params = new URLSearchParams(state);
-  params.set('skill', id);
-  return url(params);
-}
+const url = (params: URLSearchParams) => catalogUrl(location.pathname, params);
+const withSkill = (id: string) => catalogUrl(location.pathname, state, id);
 
 function announce(text: string) {
   const status = get('#status');
@@ -210,7 +184,10 @@ function captureVisibleRects(limit = 22) {
   return rects;
 }
 
-function animateLayoutFlip(beforeRects: Map<HTMLElement, DOMRect>, mode: 'view' | 'filter' | 'search') {
+function animateLayoutFlip(
+  beforeRects: Map<HTMLElement, DOMRect>,
+  mode: 'view' | 'filter' | 'search',
+) {
   if (reduceMotion.matches) return;
   const maxVisible = 24;
   let visibleCount = 0;
@@ -278,7 +255,8 @@ function animateLayoutFlip(beforeRects: Map<HTMLElement, DOMRect>, mode: 'view' 
 
 function applyView(view: 'grid' | 'list', persist = true, animate = false) {
   const changed = rows.dataset.view !== view;
-  const beforeRects = animate && changed && !reduceMotion.matches ? captureVisibleRects() : undefined;
+  const beforeRects =
+    animate && changed && !reduceMotion.matches ? captureVisibleRects() : undefined;
   rows.dataset.view = view;
   viewToggleEl.dataset.active = view;
   viewGridBtn.setAttribute('aria-pressed', String(view === 'grid'));
@@ -427,9 +405,7 @@ function renderActiveFilters(
     );
   }
   if (attr) {
-    chips.push(
-      makeFilterChip(attr.toUpperCase(), () => navigate({ attr: '', skill: '' })),
-    );
+    chips.push(makeFilterChip(attr.toUpperCase(), () => navigate({ attr: '', skill: '' })));
   }
   if (q.trim()) {
     chips.push(
@@ -444,7 +420,8 @@ function renderActiveFilters(
     clearAll.type = 'button';
     clearAll.className = 'clear-all-btn';
     clearAll.textContent = t('Clear all', 'پاک کردن همه');
-    clearAll.onclick = () => navigate({ category: '', group: '', owner: '', attr: '', q: '', skill: '' });
+    clearAll.onclick = () =>
+      navigate({ category: '', group: '', owner: '', attr: '', q: '', skill: '' });
     chips.push(clearAll);
     activeFiltersEl.replaceChildren(...chips);
     activeFiltersEl.hidden = false;
@@ -461,18 +438,7 @@ function renderList(animateMode: 'none' | 'filter' | 'search' = 'none') {
   const attr = state.get('attr') || '';
   const q = state.get('q') || '';
   const desc = state.get('sort') === 'desc';
-  const terms = q.trim() ? q.trim().split(/\s+/).map(normalize).filter(Boolean) : [];
-
-  const matches = index.filter((entry) => {
-    if (cat && entry.skill.category !== cat.key) return false;
-    if (group && entry.group !== group) return false;
-    if (owner && entry.skill.owner !== owner) return false;
-    if (attr === 'cli' && !entry.skill.install) return false;
-    if (attr === 'mcp' && !entry.mcp) return false;
-    return terms.every((term) => entry.text.includes(term));
-  });
-
-  if (desc) matches.reverse();
+  const matches = filterSkills(index, { category: cat?.key, group, owner, attr, q, desc });
   if (search.value !== q) search.value = q;
   search.dir = q ? 'auto' : document.documentElement.dir;
 
@@ -621,7 +587,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     const skill = byId.get(copyBtn.dataset.copyId || '');
     if (!skill) return;
-    copy(cliCommand(skill));
+    void copy(cliCommand(skill));
     copyBtn.classList.add('is-copied');
     const span = copyBtn.querySelector('span');
     const prev = span?.textContent || '';
@@ -639,7 +605,10 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     const nextOwner = ownerBtn.dataset.owner || '';
     const activeOwner = state.get('owner') || '';
-    navigate({ owner: activeOwner === nextOwner && ownerBtn.classList.contains('owner-btn') ? '' : nextOwner, skill: '' });
+    navigate({
+      owner: activeOwner === nextOwner && ownerBtn.classList.contains('owner-btn') ? '' : nextOwner,
+      skill: '',
+    });
     return;
   }
 
@@ -647,7 +616,11 @@ document.addEventListener('click', (e) => {
   if (groupTab) {
     e.preventDefault();
     const targetGroup = groupTab.dataset.group || '';
-    navigate({ group: state.get('group') === targetGroup ? '' : targetGroup, category: '', skill: '' });
+    navigate({
+      group: state.get('group') === targetGroup ? '' : targetGroup,
+      category: '',
+      skill: '',
+    });
     if (small.matches) get('#filters').focus();
     return;
   }
@@ -731,7 +704,11 @@ document.addEventListener('keydown', (e) => {
   ) {
     const cards = [...rows.querySelectorAll<HTMLAnchorElement>('.card-link')];
     if (!cards.length) return;
-    const currentIndex = cards.findIndex((c) => c === document.activeElement || c.closest('.row') === document.activeElement?.closest('.row'));
+    const currentIndex = cards.findIndex(
+      (c) =>
+        c === document.activeElement ||
+        c.closest('.row') === document.activeElement?.closest('.row'),
+    );
     const forward = e.key === 'ArrowDown' || e.key === 'j';
     if (currentIndex === -1 && (e.key === 'j' || e.key === 'k')) return;
     const nextIndex =

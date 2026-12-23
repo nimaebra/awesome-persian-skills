@@ -1,7 +1,7 @@
 name: Report a stale entry
 description: Flag a broken source link or a catalog description that needs an update.
-title: "[Catalog] "
-labels: ["documentation"]
+title: '[Catalog] '
+labels: ['documentation']
 body:
   - type: markdown
     attributes:

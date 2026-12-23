@@ -635,6 +635,8 @@ These six repositories illustrate different tasks in the catalog, from accessibi
 
 [Suggest a skill](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=suggest-skill.yml) or [report a stale entry](https://github.com/nimaebra/awesome-persian-skills/issues/new?template=report-stale-entry.yml) in Persian or English. To add a row yourself, follow the [contribution guide](CONTRIBUTING.md) and open a pull request.
 
+For website changes, see the [local setup](docs/development.md) and [catalog data flow](docs/architecture.md). Catalog edits only require Python 3.
+
 ## License
 
 The original catalog text is available under [CC0 1.0](LICENSE). Each skill has its own terms in the publisher’s repository.

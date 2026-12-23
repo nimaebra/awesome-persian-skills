@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Bottom How It Works Strip & Footer
+   ========================================================================== */
+
+.guide-strip {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.guide-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.guide-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 68ch;
+}
+
+.guide-head h2 {
+  font-size: 1.25rem;
+  font-weight: 720;
+  color: var(--ink);
+}
+
+.guide-head p {
+  color: var(--ink-secondary);
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.guide-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.step-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-steps h3 {
+  font-size: 0.98rem;
+  font-weight: 660;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.guide-steps p {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.guide-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.guide-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guide-links .external {
+  width: 14px;
+  height: 14px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 26px 24px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.footer-brand {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 680;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.footer-meta p {
+  font-size: 0.87rem;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 560;
+  color: var(--ink-secondary);
+}
+
+.footer-links a:hover {
+  color: var(--accent-ink);
+}
+
+.footer-links .external {
+  width: 13px;
+  height: 13px;
+}
