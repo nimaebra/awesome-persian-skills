@@ -8,4 +8,7 @@ if (catalog) {
   run('python3', '-B', 'scripts/check_catalog.py');
   run('python3', '-B', '-m', 'unittest', 'discover', '-s', 'scripts');
 }
-if (website) run('pnpm', 'check');
+if (website) {
+  run('pnpm', 'check');
+  run('pnpm', 'test:unit');
+}

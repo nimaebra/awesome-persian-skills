@@ -1,4 +1,5 @@
 ---
+import { groupSlugs, isMcp } from './search';
 import { icons } from './icons';
 import Icon from './Icon.astro';
 import catalog from './catalog.json';
@@ -51,14 +52,6 @@ const short: Record<string, string> = {
   'iranian-apis-and-integrations': 'APIs & integrations',
 };
 
-const groupSlugs: Record<string, string> = {
-  'Language and literature': 'lang',
-  'Documents and education': 'docs',
-  'Development and localization': 'dev',
-  'Speech and media': 'media',
-  'Iranian ecosystem': 'iran',
-};
-
 const groupKey = fa ? 'groupFa' : 'groupEn';
 const catMap = new Map(catalog.categories.map((c) => [c.key, c]));
 
@@ -76,8 +69,6 @@ const groups = Array.from(
 
 const uniqueOwners = new Set(catalog.skills.map((s) => s.owner)).size;
 const cliCount = catalog.skills.filter((s) => s.install).length;
-const isMcp = (s: (typeof catalog.skills)[number]) =>
-  /mcp/i.test(`${s.en} ${s.repository} ${s.name}`);
 const mcpCount = catalog.skills.filter(isMcp).length;
 ---
 

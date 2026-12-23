@@ -1,3 +1,5 @@
+import { normalize, filterSkills, groupSlugs, isMcp } from './search';
+import { catalogUrl } from './navigation';
 import { categories, skills } from './catalog.json';
 
 type Skill = (typeof skills)[number];
@@ -9,15 +11,6 @@ const lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
 const fa = lang === 'fa';
 const t = (en: string, persian: string) => (fa ? persian : en);
 
-const groupSlugs: Record<string, string> = {
-  'Language and literature': 'lang',
-  'Documents and education': 'docs',
-  'Development and localization': 'dev',
-  'Speech and media': 'media',
-  'Iranian ecosystem': 'iran',
-};
-
-const isMcp = (s: Skill) => /mcp/i.test(`${s.en} ${s.repository} ${s.name}`);
 const cliCommand = (s: Skill) => `npx skills add ${s.owner}/${s.repository} --skill ${s.name}`;
 const cleanHint = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
@@ -69,17 +62,6 @@ let trigger: HTMLElement | null = null;
 let navOpen = false;
 let copyFeedbackTimer: number | undefined;
 let toastTimer: number | undefined;
-
-function normalize(text: string) {
-  return text
-    .toLowerCase()
-    .normalize('NFKC')
-    .replace(/[يى]/g, 'ی')
-    .replace(/ك/g, 'ک')
-    .replace(/[\u064b-\u065f\u0670\u0640\u200c\u200d]/g, '')
-    .replace(/[۰-۹٠-٩]/g, (d) => String(d.charCodeAt(0) % 16))
-    .replace(/[\s_-]+/g, '');
-}
 
 function showSummary(caption: HTMLElement, skill: Skill) {
   caption.textContent = skill[lang];
@@ -149,16 +131,8 @@ const index = skills.map((skill, i) => {
   return { skill, row, text, group: slug, mcp };
 });
 
-function url(params: URLSearchParams) {
-  const query = params.toString().replaceAll('%2F', '/');
-  return location.pathname + (query ? '?' + query : '');
-}
-
-function withSkill(id: string) {
-  const params = new URLSearchParams(state);
-  params.set('skill', id);
-  return url(params);
-}
+const url = (params: URLSearchParams) => catalogUrl(location.pathname, params);
+const withSkill = (id: string) => catalogUrl(location.pathname, state, id);
 
 function announce(text: string) {
   const status = get('#status');
@@ -464,18 +438,7 @@ function renderList(animateMode: 'none' | 'filter' | 'search' = 'none') {
   const attr = state.get('attr') || '';
   const q = state.get('q') || '';
   const desc = state.get('sort') === 'desc';
-  const terms = q.trim() ? q.trim().split(/\s+/).map(normalize).filter(Boolean) : [];
-
-  const matches = index.filter((entry) => {
-    if (cat && entry.skill.category !== cat.key) return false;
-    if (group && entry.group !== group) return false;
-    if (owner && entry.skill.owner !== owner) return false;
-    if (attr === 'cli' && !entry.skill.install) return false;
-    if (attr === 'mcp' && !entry.mcp) return false;
-    return terms.every((term) => entry.text.includes(term));
-  });
-
-  if (desc) matches.reverse();
+  const matches = filterSkills(index, { category: cat?.key, group, owner, attr, q, desc });
   if (search.value !== q) search.value = q;
   search.dir = q ? 'auto' : document.documentElement.dir;
 
