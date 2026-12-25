@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -33,6 +35,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/website
       - uses: actions/upload-pages-artifact@v5.0.0
+        id: upload
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: website/dist
@@ -52,4 +55,47 @@ jobs:
     steps:
       - name: Publish site
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        # Use the uploaded artifact directly until actions/deploy-pages#434 is resolved.
+        uses: actions/github-script@v9.0.0
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        with:
+          script: |
+            const artifact = Number(process.env.ARTIFACT_ID)
+            if (!Number.isSafeInteger(artifact) || artifact <= 0) {
+              throw new Error('Missing or invalid Pages artifact ID')
+            }
+            const endpoint = '/repos/{owner}/{repo}/pages/deployments'
+            const { data } = await github.request(`POST ${endpoint}`, {
+              ...context.repo,
+              artifact_id: artifact,
+              pages_build_version: context.sha,
+              oidc_token: await core.getIDToken()
+            })
+            const target = { ...context.repo, id: data.id || context.sha }
+            const deadline = Date.now() + 9 * 60_000
+            const failures = new Set([
+              'deployment_failed', 'deployment_content_failed',
+              'deployment_cancelled', 'deployment_lost'
+            ])
+            while (Date.now() < deadline) {
+              await new Promise(resolve => setTimeout(resolve, 5000))
+              let status
+              try {
+                const response = await github.request(`GET ${endpoint}/{id}`, target)
+                status = response.data.status
+              } catch (error) {
+                if (error.status === 404 || error.status >= 500) continue
+                throw error
+              }
+              core.info(`Pages deployment status: ${status}`)
+              if (status === 'succeed') {
+                core.setOutput('page_url', data.page_url)
+                return
+              }
+              if (failures.has(status)) {
+                throw new Error(`Pages deployment ended with ${status}`)
+              }
+            }
+            await github.request(`POST ${endpoint}/{id}/cancel`, target)
+            throw new Error('Pages deployment timed out')
