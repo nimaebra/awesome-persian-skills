@@ -1,7 +1,7 @@
 # Awesome Persian Skills
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![413 skills](https://img.shields.io/badge/skills-413-087F73)](#browse-by-category)
+[![417 skills](https://img.shields.io/badge/skills-417-087F73)](#browse-by-category)
 [![11 categories](https://img.shields.io/badge/categories-11-365CA8)](#browse-by-category)
 [![CC0 1.0](https://img.shields.io/badge/license-CC0_1.0-555)](LICENSE)
 [![Check links](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml/badge.svg)](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml)
@@ -29,7 +29,7 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Language and literature**
 
-- ✍️ [Writing and editing](#writing-and-editing) (42)
+- ✍️ [Writing and editing](#writing-and-editing) (44)
 - 🌐 [Translation, Dari and Tajik](#translation-dari-and-tajik) (18)
 - 📚 [Poetry, literature and reference](#poetry-literature-and-reference) (21)
 
@@ -40,8 +40,8 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Development and localization**
 
-- 🎨 [RTL interfaces and typography](#rtl-interfaces-and-typography) (45)
-- 📅 [Localization and regional formats](#localization-and-regional-formats) (48)
+- 🎨 [RTL interfaces and typography](#rtl-interfaces-and-typography) (46)
+- 📅 [Localization and regional formats](#localization-and-regional-formats) (49)
 - 🧪 [Text processing and AI evaluation](#text-processing-and-ai-evaluation) (17)
 
 **Speech and media**
@@ -113,6 +113,7 @@ Draft a letter, polish technical prose or adapt copy for a particular audience.
 | [persian-brand-copy](https://github.com/sajadjanat/iran-market-skills/blob/main/skills/persian-brand-copy/SKILL.md) | Develop Persian campaign, landing page, and product copy for a defined audience and channel. | [sajadjanat](https://github.com/sajadjanat/iran-market-skills) |
 | [persian-conver<wbr>sational](https://github.com/TronIsHere/vibefarsiui/blob/main/registry/skills/persian-conversational/SKILL.md) | Write informal Persian for chats, support replies, captions and onboarding. | [TronIsHere](https://github.com/TronIsHere/vibefarsiui) |
 | [persian-copy](https://github.com/mjpt1/mahsaagent/blob/main/skills/persian-copy/SKILL.md) | Write Persian interface microcopy, error messages, empty states, and onboarding text for Iranian products. | [mjpt1](https://github.com/mjpt1/mahsaagent) |
+| [persian-corporate-<wbr>copy-ui-polish](https://github.com/mhrsdev/AI-Agent-Skills-Library/blob/main/organized-skills/brand-content-creation/persian-corporate-copy-ui-polish/SKILL.md) | Revise Persian service descriptions and calls to action for an engineering firm’s website. This internal project guide requires approval before editing HTML or CSS. [Installs](https://www.skills.sh/mhrsdev/ai-agent-skills-library/persian-corporate-copy-ui-polish) | [mhrsdev](https://github.com/mhrsdev/AI-Agent-Skills-Library) |
 | [persian-editing](https://github.com/alirezach/Persian-Journalism-skills-for-AI/blob/main/skills/persian-editing/SKILL.md) | Edit Persian sentences and punctuation while preserving quotations, terminology and voice. Experimental. `v0.2.0` | [alirezach](https://github.com/alirezach/Persian-Journalism-skills-for-AI) |
 | [persian-formal](https://github.com/TronIsHere/vibefarsiui/blob/main/registry/skills/persian-formal/SKILL.md) | Write formal Persian for professional email, official letters, proposals, and invoices. | [TronIsHere](https://github.com/TronIsHere/vibefarsiui) |
 | [persian-formatting](https://github.com/PouyaRN/persian-formatting-skill/blob/main/SKILL.md) | Format and naturalize Persian text, Markdown, HTML, and PDFs with Academy character rules and right-to-left typography checks. | [PouyaRN](https://github.com/PouyaRN/persian-formatting-skill) |
@@ -132,6 +133,7 @@ Draft a letter, polish technical prose or adapt copy for a particular audience.
 | [persian-ui-copy](https://github.com/TronIsHere/vibefarsiui/blob/main/registry/skills/persian-ui-copy/SKILL.md) | Write Persian labels, form errors, prompts and empty states. | [TronIsHere](https://github.com/TronIsHere/vibefarsiui) |
 | [persian-writer](https://github.com/Ariiima/persian-writer/blob/main/SKILL.md) | Write, edit, and localize Persian prose across formal, administrative, UI microcopy, and spoken registers. `v1.1.1` | [Ariiima](https://github.com/Ariiima/persian-writer) |
 | [persian-writing](https://github.com/ali2000hos/persian-writing/blob/main/SKILL.md) | Draft and revise Persian prose for the intended reader, checking spelling, half-spaces and punctuation. `v1.4.0` | [ali2000hos](https://github.com/ali2000hos/persian-writing) |
+| [persian-writing](https://github.com/ZharfAI/persian-writing/blob/main/skills/persian-writing/SKILL.md) | Rewrite literal translations in Persian articles and interface text, then check spelling and phrasing with the bundled Python 3 script. | [ZharfAI](https://github.com/ZharfAI/persian-writing) |
 | [persian-writing-mastery](https://github.com/SamanQasempour/persian-skills/blob/main/persian-writing-mastery/SKILL.md) | Draft Persian documentation, emails, UI copy, and articles tailored to the target audience with consistent register and half-spaces. | [Saman<wbr>Qasempour](https://github.com/SamanQasempour/persian-skills) |
 | [salsi](https://github.com/pooooooriya/salsi/blob/main/skills/salsi/SKILL.md) | Suggest Persian equivalents for loanwords using the Pasban dictionary while preserving names and necessary technical terms. | [pooooo<wbr>oriya](https://github.com/pooooooriya/salsi) |
 | [telegram-persian-enforcer](https://github.com/ehsanghaffar/skills/blob/main/skills/telegram-persian-enforcer/SKILL.md) | Draft Persian Telegram replies and reports and check them with a bundled Python linter. `v1.1.1` | [ehsan<wbr>ghaffar](https://github.com/ehsanghaffar/skills) |
@@ -296,6 +298,7 @@ Design and test right-to-left layouts, choose typefaces and keep mixed scripts r
 | [lumo-ui](https://github.com/Telarsa/lumo-ui/blob/main/skills/lumo-ui/SKILL.md) | Configure Persian locale contracts, Jalali calendar grids for shadcn/ui, and RTL checks using the Lumo UI library and pnpm. | [Telarsa](https://github.com/Telarsa/lumo-ui) |
 | [parsiux](https://github.com/mmdverse/parsiux/blob/main/templates/SKILL.md) | Design, audit, and visually test Persian right-to-left web interfaces using the ParsiUX CLI and Playwright. | [mmdverse](https://github.com/mmdverse/parsiux) |
 | [persian-calligraphy](https://github.com/whyzgeek/persian-calligraphy-skill/blob/main/SKILL.md) | Typeset Persian verses as Nastaliq or Shekasteh-Nastaliq SVGs with verse layout and spacing controls. | [whyzgeek](https://github.com/whyzgeek/persian-calligraphy-skill) |
+| [persian-engineering-<wbr>corporate-<wbr>site](https://github.com/mhrsdev/AI-Agent-Skills-Library/blob/main/organized-skills/website-business-builds/persian-engineering-corporate-site/SKILL.md) | Build a responsive RTL site for an engineering firm with HTML, CSS and vanilla JavaScript. This internal project guide covers Persian typography, navigation and accessibility. [Installs](https://www.skills.sh/mhrsdev/ai-agent-skills-library/persian-engineering-corporate-site) | [mhrsdev](https://github.com/mhrsdev/AI-Agent-Skills-Library) |
 | [persian-font-use-skill](https://github.com/bazidasi/persian-font-ui-skill/blob/main/.claude/skills/persian-font-use-skill/SKILL.md) | Choose Persian web fonts using a font catalog with licensing information and CSS loading examples. | [bazidasi](https://github.com/bazidasi/persian-font-ui-skill) |
 | [persian-forms](https://github.com/mjpt1/mahsaagent/blob/main/skills/persian-forms/SKILL.md) | Build Iranian signup and checkout forms with Persian digit input, inline errors and left-to-right account fields in Mahsaagent. | [mjpt1](https://github.com/mjpt1/mahsaagent) |
 | [persian-market<wbr>place-ui-ux](https://github.com/alirezamires/persian-ui-ux-skill/blob/main/SKILL.md) | Design Persian marketplace layouts with Toman pricing, Jalali dates, and right-to-left checkout patterns. | [alireza<wbr>mires](https://github.com/alirezamires/persian-ui-ux-skill) |
@@ -378,6 +381,7 @@ Adapt strings, dates, currency and form fields to local conventions.
 | [private-joint-stock-<wbr>resignation](https://github.com/forough-ghasemzadeh/skills/blob/main/companies/private-joint-stock/resignation/SKILL.md) | Analyze and draft board member and CEO resignations for Iranian private joint-stock companies (`سهامی خاص`) for legal review. `v1.0` | [forough-ghasemzadeh](https://github.com/forough-ghasemzadeh/skills) · Forough Ghasemzadeh |
 | [rtl-and-persian-local<wbr>ization](https://github.com/sadrmanesh/commerce-agent-skills/blob/main/skills/rtl-and-persian-localization/SKILL.md) | Adapt shops for Persian readers with logical CSS, clean text and local price and date formats. `v0.3.3` | [sadrmanesh](https://github.com/sadrmanesh/commerce-agent-skills) · Naser Sadrmanesh |
 | [salam](https://github.com/SalamLang/Salam/blob/main/tools/mcp/claude-plugin/skills/salam-lang/SKILL.md) | Write, check, and debug programs in the Salam compiled language using Persian or English keywords and the Salam MCP tools. | [SalamLang](https://github.com/SalamLang/Salam) |
+| [shamsi-powerquery-<wbr>calendar](https://github.com/MostafaTabiefar/Shamsi-Persian-Calendar-in-Power-Query/blob/main/.agents/skills/shamsi-powerquery-calendar/SKILL.md) | Build a Jalali date table in Power BI or Excel with the repository’s ShamsiCalendar.pq script. Set the year range and weekends in Power Query. Public holidays require a separate source. [Installs](https://www.skills.sh/mostafatabiefar/shamsi-persian-calendar-in-power-query/shamsi-powerquery-calendar) | [MostafaTabiefar](https://github.com/MostafaTabiefar/Shamsi-Persian-Calendar-in-Power-Query) |
 | [taghvim-temporal-<wbr>reasoning](https://github.com/mrfelfel/taghvim/blob/master/SKILL.md) | Run deterministic date arithmetic, timezone conversion, Iranian business-day checks, and Jalali-Gregorian conversions through the Taghvim MCP server. | [mrfelfel](https://github.com/mrfelfel/taghvim) |
 | [tj-company-formation](https://github.com/openaccountants/openaccountants/blob/main/agent-skills/tj-company-formation/SKILL.md) | Prepare 2026 Tajikistan LLC incorporation dossiers for review by a Tajikistan professional. Draft under AGPL-3.0 and Guide License. | [open<wbr>accountants](https://github.com/openaccountants/openaccountants) |
 | [tj-tax-overview](https://github.com/openaccountants/openaccountants/blob/main/agent-skills/tj-tax-overview/SKILL.md) | Route 2026 Tajikistan tax workflows across income, corporate, VAT, and payroll guides. Draft under AGPL-3.0 and Guide License. | [open<wbr>accountants](https://github.com/openaccountants/openaccountants) |
