@@ -1,0 +1,21 @@
+name: Set up pnpm
+description: Use the pnpm version pinned in package.json and cache its store
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - name: Enable the project's pnpm with Corepack
+      id: pnpm
+      shell: bash
+      run: |
+        corepack enable pnpm
+        corepack install
+        pnpm --version
+        echo "store=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v6.1.0
+      with:
+        path: ${{ steps.pnpm.outputs.store }}
+        key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
