@@ -1650,5 +1650,21 @@
   "mehdiqor/tamin-eprescription-api/tamin-api": {
     "hash": "92b9b0ad560cddfd",
     "text": "برنامه‌ها را با API رسمی نسخهٔ الکترونیک سازمان تأمین اجتماعی با استفاده از اطلاعات دسترسی تأمین متصل می‌کند."
+  },
+  "mhrsdev/AI-Agent-Skills-Library/persian-corporate-copy-ui-polish": {
+    "hash": "ea7507e9b03d47b8",
+    "text": "متن معرفی خدمات و دکمه‌های سایت یک شرکت مهندسی را بازنویسی می‌کند. طبق راهنمای داخلی پروژه، ویرایش HTML یا CSS به تأیید کاربر نیاز دارد."
+  },
+  "ZharfAI/persian-writing/persian-writing": {
+    "hash": "c0e64e31e5a7bc01",
+    "text": "ترجمه‌های تحت‌اللفظی را در مقاله‌ها و متن رابط کاربری به فارسی روان بازنویسی می‌کند و با اسکریپت پایتون ۳ همراه مهارت، املا و عبارت‌ها را بررسی می‌کند."
+  },
+  "mhrsdev/AI-Agent-Skills-Library/persian-engineering-corporate-site": {
+    "hash": "5ea80347cf5fc02c",
+    "text": "طبق راهنمای داخلی پروژه، با HTML و CSS و جاوااسکریپت ساده برای شرکت مهندسی سایتی واکنش‌گرا و راست‌به‌چپ می‌سازد. حروف‌چینی فارسی، پیمایش و دسترس‌پذیری را هم بررسی می‌کند."
+  },
+  "MostafaTabiefar/Shamsi-Persian-Calendar-in-Power-Query/shamsi-powerquery-calendar": {
+    "hash": "268c33c96de587aa",
+    "text": "با اسکریپت ShamsiCalendar.pq از مخزن پروژه، در Power BI یا اکسل جدول تاریخ شمسی می‌سازد. بازهٔ سال‌ها و روزهای تعطیل هفتگی را در Power Query تنظیم می‌کند. برای تعطیلات رسمی به منبع جداگانه نیاز دارد."
   }
 }
