@@ -1,7 +1,7 @@
 # Awesome Persian Skills
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![586 skills](https://img.shields.io/badge/skills-586-087F73)](#browse-by-category)
+[![585 skills](https://img.shields.io/badge/skills-585-087F73)](#browse-by-category)
 [![11 categories](https://img.shields.io/badge/categories-11-365CA8)](#browse-by-category)
 [![CC0 1.0](https://img.shields.io/badge/license-CC0_1.0-555)](LICENSE)
 [![Check links](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml/badge.svg)](https://github.com/nimaebra/awesome-persian-skills/actions/workflows/check-links.yml)
@@ -35,7 +35,7 @@ Write in Persian, Dari or Tajik. Find AI agent skills for translation, RTL desig
 
 **Documents and education**
 
-- 📄 [Documents, Markdown and publishing](#documents-markdown-and-publishing) (56)
+- 📄 [Documents, Markdown and publishing](#documents-markdown-and-publishing) (55)
 - 🎓 [Education and learning](#education-and-learning) (15)
 
 **Development and localization**
@@ -231,7 +231,6 @@ Recover scanned pages, edit Word files and prepare reports, spreadsheets and sli
 | Skill | What it does | Publisher |
 | --- | --- | --- |
 | [arabic-rtl-docs](https://github.com/muhmoosa/claude-arabic-docs/blob/main/SKILL.md) | Create and repair Persian and other right-to-left Word documents and PDFs with locale-appropriate fonts, digits, and text direction. | [muhmoosa](https://github.com/muhmoosa/claude-arabic-docs) |
-| [bazkhan](https://github.com/pasmod/bazkhan/blob/main/skill/SKILL.md) | Restore a scanned Persian book to a side-by-side HTML edition using local Ollama models for OCR. | [pasmod](https://github.com/pasmod/bazkhan) |
 | [build-bilingual-docx](https://github.com/invisiblepc01-arch/multilingual-writing-skills/blob/main/SKILL.md) | Create or repair bilingual Persian-English Word documents with stable text direction in headings, tables, and numbered lists. | [invisible<wbr>pc01-arch](https://github.com/invisiblepc01-arch/multilingual-writing-skills) |
 | [byte-nashr](https://github.com/byte-magazine/skills/blob/main/skills/byte-nashr/SKILL.md) | Convert edited Byte Magazine Persian articles from text, Figma, or PDF into schema-valid MDX for `byte-new-website` (project-specific workflow). [Installs](https://www.skills.sh/byte-magazine/skills/byte-nashr) | [byte-magazine](https://github.com/byte-magazine/skills) |
 | [doc-html](https://github.com/ghasemdev/html-doc-skill/blob/main/SKILL.md) | Generate single-file interactive HTML technical reports with bilingual English and Persian RTL switching. `v2.0.0` | [ghasemdev](https://github.com/ghasemdev/html-doc-skill) · Digital Sign SDK & Antigravity Team |
